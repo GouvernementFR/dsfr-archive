@@ -128,12 +128,14 @@ jobs:
 
           TAG="${BASE_TAG}+build.${BUILD_NUM}"
           FILE="archive-${TAG}.zip"
+          FILE_SERVER="server-${TAG}.zip"
 
           echo "TAG: $TAG"
           echo "FILE: $FILE"
           echo "RELEASING=$RELEASING" >> $GITHUB_ENV
           echo "TAG=$TAG" >> $GITHUB_ENV
           echo "FILE=$FILE" >> $GITHUB_ENV
+          echo "FILE_SERVER=$FILE_SERVER" >> $GITHUB_ENV
 
       # Set up Node.js
       - name: Set up Node.js
@@ -149,8 +151,8 @@ jobs:
           corepack enable
           DSFR_ACCEPT_LICENSE=1 yarn install --no-immutable
 
-      # Build the project
-      - name: Build the project
+      # Build the documentation
+      - name: Build Documentation
         if: env.RELEASING == 'true'
         env:
           NEXUS_VERSION: ${{ env.NEXUS_VERSION }}
@@ -166,6 +168,26 @@ jobs:
           DSFR_ACCEPT_LICENSE=1 yarn dsfr interpret
           DSFR_ACCEPT_LICENSE=1 yarn dsfr publish
 
+      # Release server for major versions >= 2
+      - name: Release server
+        if: env.RELEASING == 'true'
+        env:
+          NEXUS_VERSION: ${{ env.NEXUS_VERSION }}
+        run: |
+          MAJOR="${TAG#v}"
+          MAJOR="${MAJOR%%.*}"
+          if [ "$MAJOR" -ge 2 ]; then
+            echo "Releasing server"
+            if [ -n "$NEXUS_VERSION" ]; then
+              echo "Using specified Nexus version: $NEXUS_VERSION"
+              yarn add "@gouvfr/dsfr-nexus@$NEXUS_VERSION"
+            else
+              echo "No specific Nexus version provided, using the latest version."
+            fi
+            yarn info @gouvfr/dsfr-nexus version
+            DSFR_ACCEPT_LICENSE=1 yarn dsfr aggregate
+          fi
+
       # Perform the release using the current version
       - name: Create GitHub release
         if: env.RELEASING == 'true'
@@ -173,12 +195,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ env.TAG }}
           FILE: ${{ env.FILE }}
+          FILE_SERVER: ${{ env.FILE_SERVER }}
         run: |
           mv .doc www
           mv .env env
           cp -r file www/static
           zip -r "$FILE" www env -x "*.DS_Store"
+          RELEASE_FILES=("$FILE")
+          if [ -d ".server" ]; then
+            (cd .server && zip -r "../$FILE_SERVER" . -x "*.DS_Store")
+            RELEASE_FILES+=("$FILE_SERVER")
+          fi
           git checkout main
-          gh release create "$TAG" "$FILE" \
+          gh release create "$TAG" "${RELEASE_FILES[@]}" \
             --title "Release $TAG" \
             --notes "Automated release for version $TAG"
