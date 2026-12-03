@@ -41,7 +41,7 @@ jobs:
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             if [ -n "$REF_NAME" ] && [ "$REF_NAME" != "main" ]; then
-              TYPE="$REF_NAME"
+              TYPE="test"
             else
               TYPE="release"
             fi
@@ -61,8 +61,11 @@ jobs:
             exit 1
           fi
 
-          # Set BRANCH based on TYPE
-          if [ "$TYPE" != "release" ]; then
+          # Keep the branch selected for a manual run; otherwise use TYPE.
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$REF_NAME" ]; then
+            BRANCH="$REF_NAME"
+            echo "using selected workflow branch $BRANCH"
+          elif [ "$TYPE" != "release" ]; then
             BRANCH="$TYPE"
             echo "type is not release, using branch $TYPE"
           else
