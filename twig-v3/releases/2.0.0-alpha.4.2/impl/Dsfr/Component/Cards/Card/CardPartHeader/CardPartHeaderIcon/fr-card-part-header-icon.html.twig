@@ -1,9 +1,0 @@
-{% set icon = icon %}
-{% set style_size = styleSize|default(null) %}
-
-<div {{ html_attr({ class: 'fr-card-part-header' }) }}>
-  {% include 'Dsfr/Core/Artwork/Icon/fr-icon.html.twig' with {
-    icon: icon,
-    styleSize: style_size
-  } only %}
-</div>

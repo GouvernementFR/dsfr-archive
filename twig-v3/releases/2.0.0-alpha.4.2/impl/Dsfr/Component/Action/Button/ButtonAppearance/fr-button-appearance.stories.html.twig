@@ -1,9 +1,0 @@
-{% set disabled = disabled|default(false) %}
-{% set type = type|default('button') %}
-{% set command = command|default(null) %}
-{% set command_for = commandFor|default(null) %}
-{% set margin = margin|default(null) %}
-
-{% include 'Dsfr/Component/Action/Button/ButtonAppearance/fr-button-appearance.html.twig' with {
-  margin: margin
-} only %}

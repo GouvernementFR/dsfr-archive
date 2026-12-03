@@ -1,8 +1,0 @@
-{% set href = href|default(null) %}
-{% set rel = rel|default(null) %}
-{% set target = target|default(null) %}
-{% set inner_html = innerHtml|default(null) %}
-
-<a {{ html_attr({ href: href, rel: rel, target: target }) }}>
-  {{ inner_html|sanitize_html }}
-</a>

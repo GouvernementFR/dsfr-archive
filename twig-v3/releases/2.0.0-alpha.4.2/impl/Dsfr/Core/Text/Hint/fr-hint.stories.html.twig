@@ -1,9 +1,0 @@
-{% set inner_html = innerHtml|default(null) %}
-
-{% embed 'Dsfr/Core/Text/Hint/fr-hint.html.twig'
-  with { inner_html: inner_html } only
-%}
-  {% block content %}
-    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
-  {% endblock %}
-{% endembed %}
