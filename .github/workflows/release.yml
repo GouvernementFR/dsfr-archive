@@ -18,6 +18,9 @@ on:
 jobs:
   increment-build-release:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
 
     steps:
       # Checkout the repository
@@ -68,8 +71,9 @@ jobs:
           fi
 
           # Validate and set NEXUS_VERSION if provided
+          NEXUS_VERSION=""
           if [ -n "$NEXUS_INPUT" ]; then
-            if ! echo "$NEXUS_INPUT" | grep -qE '^v?[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9._-]+)?$'; then
+            if [[ ! "$NEXUS_INPUT" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$ ]]; then
               echo "Invalid NEXUS_VERSION format: $NEXUS_INPUT"
               exit 1
             fi
@@ -79,35 +83,92 @@ jobs:
           # Export variables to GitHub environment
           echo "TYPE: $TYPE"
           echo "BRANCH: $BRANCH"
-          echo "TYPE=$TYPE" >> $GITHUB_ENV
-          echo "BRANCH=$BRANCH" >> $GITHUB_ENV
-          echo "NEXUS_VERSION=$NEXUS_VERSION" >> $GITHUB_ENV
+          {
+            echo "TYPE=$TYPE"
+            echo "BRANCH=$BRANCH"
+            echo "NEXUS_VERSION=$NEXUS_VERSION"
+          } >> "$GITHUB_ENV"
 
-      # Checkout specific branch if not main
-      - name: Checkout repository
-        if: env.BRANCH != 'main'
+      - name: Checkout selected branch
+        if: env.BRANCH != github.ref_name
         uses: actions/checkout@v4
         with:
           ref: ${{ env.BRANCH }}
           fetch-depth: 0
           lfs: true
 
-      # Check if releases directory exists and determine tag
-      - name: Get tag
-        env:
-          TYPE: ${{ env.TYPE }}
+      # Detect documentation and server sources independently.
+      - name: Detect releases
         run: |
-          if [ ! -d "releases" ]; then
-            echo "Releases directory does not exist. No release needed."
-            RELEASING=false
-          else
+          has_releases() {
+            [ -d "$1" ] && [ -n "$(find "$1" -mindepth 1 -maxdepth 1 -type d -print -quit)" ]
+          }
+
+          RELEASING=false
+          RELEASING_SERVER=false
+          if has_releases releases; then
             RELEASING=true
           fi
 
-          HIGHEST_VERSION=$(ls releases | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+(-.+)?$' | sort -V | tail -n1)
-          if [ -z "$HIGHEST_VERSION" ]; then
-            HIGHEST_VERSION="v1.0.0"
+          if has_releases twig-v3/releases; then
+            if [ ! -d twig-v3/server ]; then
+              echo "Missing twig-v3/server: cannot aggregate the Twig releases."
+              exit 1
+            fi
+            RELEASING_SERVER=true
           fi
+
+          echo "Documentation: $RELEASING; server: $RELEASING_SERVER"
+          echo "RELEASING=$RELEASING" >> "$GITHUB_ENV"
+          echo "RELEASING_SERVER=$RELEASING_SERVER" >> "$GITHUB_ENV"
+
+      # Set up Node.js
+      - name: Set up Node.js
+        if: env.RELEASING == 'true' || env.RELEASING_SERVER == 'true'
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22.14.0'
+
+      # Enable corepack
+      - name: Enable corepack
+        if: env.RELEASING == 'true' || env.RELEASING_SERVER == 'true'
+        run: |
+          corepack enable
+          DSFR_ACCEPT_LICENSE=1 yarn install --no-immutable
+
+      # Use the locked Nexus version unless an override was requested.
+      - name: Get Nexus version
+        if: env.RELEASING == 'true' || env.RELEASING_SERVER == 'true'
+        env:
+          NEXUS_VERSION: ${{ env.NEXUS_VERSION }}
+        run: |
+          if [ -n "$NEXUS_VERSION" ]; then
+            echo "Using specified Nexus version: $NEXUS_VERSION"
+            DSFR_ACCEPT_LICENSE=1 yarn add --dev "@gouvfr/dsfr-nexus@$NEXUS_VERSION"
+          else
+            echo "Using the Nexus version installed from yarn.lock."
+          fi
+          node -p "require('@gouvfr/dsfr-nexus/package.json').version"
+
+      # Select the highest semantic version across both sets of releases.
+      - name: Get tag
+        if: env.RELEASING == 'true' || env.RELEASING_SERVER == 'true'
+        run: |
+          HIGHEST_VERSION=$(node --input-type=commonjs <<'NODE'
+          const fs = require('node:fs');
+          const { createRequire } = require('node:module');
+          const semver = createRequire(require.resolve('@gouvfr/dsfr-nexus'))('semver');
+          const versions = ['releases', 'twig-v3/releases'].flatMap(directory => {
+            if (!fs.existsSync(directory)) return [];
+            return fs.readdirSync(directory, { withFileTypes: true })
+              .filter(entry => entry.isDirectory())
+              .map(entry => semver.valid(entry.name))
+              .filter(Boolean);
+          });
+          if (versions.length === 0) throw new Error('No valid release version found.');
+          process.stdout.write(`v${versions.sort(semver.rcompare)[0]}`);
+          NODE
+          )
 
           if [ "$TYPE" = "release" ]; then
             BASE_TAG="${HIGHEST_VERSION}--prod"
@@ -127,67 +188,55 @@ jobs:
           fi
 
           TAG="${BASE_TAG}+build.${BUILD_NUM}"
-          FILE="archive-${TAG}.zip"
-          FILE_SERVER="server-${TAG}.zip"
-
           echo "TAG: $TAG"
-          echo "FILE: $FILE"
-          echo "RELEASING=$RELEASING" >> $GITHUB_ENV
-          echo "TAG=$TAG" >> $GITHUB_ENV
-          echo "FILE=$FILE" >> $GITHUB_ENV
-          echo "FILE_SERVER=$FILE_SERVER" >> $GITHUB_ENV
-
-      # Set up Node.js
-      - name: Set up Node.js
-        if: env.RELEASING == 'true'
-        uses: actions/setup-node@v3
-        with:
-          node-version: '22.14.0'
-
-      # Enable corepack
-      - name: Enable corepack
-        if: env.RELEASING == 'true'
-        run: |
-          corepack enable
-          DSFR_ACCEPT_LICENSE=1 yarn install --no-immutable
+          {
+            echo "TAG=$TAG"
+            echo "FILE=archive-${TAG}.zip"
+            echo "FILE_SERVER=server-${TAG}.zip"
+          } >> "$GITHUB_ENV"
 
       # Build the documentation
       - name: Build Documentation
         if: env.RELEASING == 'true'
-        env:
-          NEXUS_VERSION: ${{ env.NEXUS_VERSION }}
         run: |
-          if [ -n "$NEXUS_VERSION" ]; then
-            echo "Using specified Nexus version: $NEXUS_VERSION"
-            yarn add "@gouvfr/dsfr-nexus@$NEXUS_VERSION"
-          else
-            echo "No specific Nexus version provided, using the latest version."
-          fi
-          yarn info @gouvfr/dsfr-nexus version
           DSFR_ACCEPT_LICENSE=1 yarn dsfr configure
           DSFR_ACCEPT_LICENSE=1 yarn dsfr interpret
           DSFR_ACCEPT_LICENSE=1 yarn dsfr publish
+
+      # Aggregate server files for release
+      - name: Aggregate Server
+        if: env.RELEASING_SERVER == 'true'
+        run: |
           DSFR_ACCEPT_LICENSE=1 yarn dsfr aggregate
 
       # Perform the release using the current version
       - name: Create GitHub release
-        if: env.RELEASING == 'true'
+        if: env.RELEASING == 'true' || env.RELEASING_SERVER == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ env.TAG }}
           FILE: ${{ env.FILE }}
           FILE_SERVER: ${{ env.FILE_SERVER }}
         run: |
-          mv .doc www
-          mv .env env
-          cp -r file www/static
-          zip -r "$FILE" www env -x "*.DS_Store"
-          RELEASE_FILES=("$FILE")
-          if [ -d ".server" ]; then
+          RELEASE_FILES=()
+          if [ "$RELEASING" = "true" ]; then
+            mv .doc www
+            mv .env env
+            cp -r file www/static
+            zip -r "$FILE" www env -x "*.DS_Store"
+            RELEASE_FILES+=("$FILE")
+          fi
+          if [ "$RELEASING_SERVER" = "true" ] && [ -d ".server" ]; then
             (cd .server && zip -r "../$FILE_SERVER" . -x "*.DS_Store")
             RELEASE_FILES+=("$FILE_SERVER")
           fi
-          git checkout main
+
+          if [ "${#RELEASE_FILES[@]}" -eq 0 ]; then
+            echo "No generated files to attach to the release."
+            exit 1
+          fi
+
           gh release create "$TAG" "${RELEASE_FILES[@]}" \
+            --target "$(git rev-parse HEAD)" \
             --title "Release $TAG" \
             --notes "Automated release for version $TAG"
