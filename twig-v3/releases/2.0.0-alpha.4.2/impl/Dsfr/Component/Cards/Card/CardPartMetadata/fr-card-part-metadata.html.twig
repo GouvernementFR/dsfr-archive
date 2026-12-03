@@ -1,0 +1,17 @@
+{% set icon_name = iconName|default(null) %}
+
+{% set has_icon = icon_name %}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<p {{ html_attr({ class: 'fr-card-part-metadata' }) }}>
+  {% if has_icon %}
+    {% include 'Dsfr/Core/Artwork/Icon/fr-icon.html.twig' with {
+      icon: icon_name
+    } only %}
+  {% endif %}
+  {{ __dsfr_slot_content|raw }}
+</p>

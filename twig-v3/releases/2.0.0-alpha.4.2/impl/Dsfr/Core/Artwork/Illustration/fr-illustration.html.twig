@@ -1,0 +1,32 @@
+{% set src = src %}
+{% set width = width|default(null) %}
+
+{% set has_width = width %}
+{% set illustration_width = width ~ 'px' %}
+
+{% if has_width %}
+  <svg
+    {{
+    html_attr({
+      class: 'fr-illustration',
+      xmlns: 'http://www.w3.org/2000/svg',
+      viewBox: '0 0 80 80'
+    })
+    }}
+    style="width: {{ illustration_width }};"
+  >
+    <use {{ html_attr({ width: '80', height: '80', href: src }) }} />
+  </svg>
+{% else %}
+  <svg
+    {{
+    html_attr({
+      class: 'fr-illustration',
+      xmlns: 'http://www.w3.org/2000/svg',
+      viewBox: '0 0 80 80'
+    })
+    }}
+  >
+    <use {{ html_attr({ width: '80', height: '80', href: src }) }} />
+  </svg>
+{% endif %}

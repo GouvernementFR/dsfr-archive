@@ -1,0 +1,73 @@
+{
+  "title": "component/layout/footer/footer-part-legal",
+  "component": "FrFooterPartLegal",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-footer-part-legal-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "manageCookie": {
+      "control": "boolean",
+      "description": "Indique si la partie legal doit afficher un bouton de gestion des cookies",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "displayParameters": {
+      "control": "boolean",
+      "description": "Indique si la partie legal doit afficher un bouton de paramètres d'affichage",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "innerHtml": {
+      "control": "text",
+      "description": "Liens HTML injectés dans la liste.",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "manageCookie": false,
+    "displayParameters": false,
+    "innerHtml": "<li><a class=\"fr-link\" href=\"#\">Lien du footer</a></li> <li><a class=\"fr-link\" href=\"#\">Lien du footer</a></li> <li><a class=\"fr-link\" href=\"#\">Lien du footer</a></li> <li><a class=\"fr-link\" href=\"#\">Lien du footer</a></li>"
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    },
+    {
+      "name": "Cookies",
+      "args": {
+        "manageCookie": true
+      }
+    },
+    {
+      "name": "Display",
+      "args": {
+        "displayParameters": true
+      }
+    },
+    {
+      "name": "CookiesAndDisplay",
+      "args": {
+        "manageCookie": true,
+        "displayParameters": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "gouvfr/dsfr-twig",
+  "description": "Composants Twig du Système de Design de l'État (DSFR)",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.2",
+    "twig/twig": "^3.27.1",
+    "twig/html-extra": "^3.24"
+  },
+  "autoload": {
+    "psr-4": {
+      "Dsfr\\": "impl/Dsfr/",
+      "Dsfr\\Twig\\": "src/"
+    }
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "3.x-dev"
+    }
+  }
+}

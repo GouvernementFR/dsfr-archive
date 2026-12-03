@@ -1,0 +1,71 @@
+{% set level = level|default(null) %}
+{% set margin = margin|default(null) %}
+{% set title_element = titleElement|default(null) %}
+{% set title_1 = title1|default(null) %}
+{% set open_1 = open1|default(null) %}
+{% set content_1 = content1|default(null) %}
+{% set title_2 = title2|default(null) %}
+{% set open_2 = open2|default(null) %}
+{% set content_2 = content2|default(null) %}
+{% set title_3 = title3|default(null) %}
+{% set open_3 = open3|default(null) %}
+{% set content_3 = content3|default(null) %}
+
+{% embed 'Dsfr/Component/Disclosure/Accordion/fr-accordion.html.twig'
+  with {
+    margin: margin,
+    level: level,
+    title_1: title_1,
+    open_1: open_1,
+    title_element: title_element,
+    content_1: content_1,
+    title_2: title_2,
+    open_2: open_2,
+    content_2: content_2,
+    title_3: title_3,
+    open_3: open_3,
+    content_3: content_3
+  } only
+%}
+  {% block content %}
+    {% embed 'Dsfr/Component/Disclosure/Accordion/AccordionItem/fr-accordion-item.html.twig'
+      with {
+        id: 'accordion-1',
+        title: title_1,
+        open: open_1,
+        titleElement: title_element,
+        content_1: content_1
+      } only
+    %}
+      {% block content %}
+        {% if content_1 %}{{ content_1|sanitize_html }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+    {% embed 'Dsfr/Component/Disclosure/Accordion/AccordionItem/fr-accordion-item.html.twig'
+      with {
+        id: 'accordion-2',
+        title: title_2,
+        open: open_2,
+        titleElement: title_element,
+        content_2: content_2
+      } only
+    %}
+      {% block content %}
+        {% if content_2 %}{{ content_2|sanitize_html }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+    {% embed 'Dsfr/Component/Disclosure/Accordion/AccordionItem/fr-accordion-item.html.twig'
+      with {
+        id: 'accordion-3',
+        title: title_3,
+        open: open_3,
+        titleElement: title_element,
+        content_3: content_3
+      } only
+    %}
+      {% block content %}
+        {% if content_3 %}{{ content_3|sanitize_html }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}

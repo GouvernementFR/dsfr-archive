@@ -1,0 +1,36 @@
+{
+  "title": "component/cards/card/card-part-header/card-part-header-pictogram",
+  "component": "FrCardPartHeaderPictogram",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-card-part-header-pictogram-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "pictogram": {
+      "control": "select",
+      "options": [
+        "placeholder"
+      ],
+      "description": "Nom du pictogramme DSFR affiché dans la carte.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "pictogram": "placeholder"
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

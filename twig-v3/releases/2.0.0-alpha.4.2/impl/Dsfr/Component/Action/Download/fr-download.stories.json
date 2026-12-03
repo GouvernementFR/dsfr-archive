@@ -1,0 +1,151 @@
+{
+  "title": "component/action/download",
+  "component": "FrDownload",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-download-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "id": {
+      "control": "text",
+      "description": "Identifiant du téléchargement, utilisé pour relier le lien, la description et les détails.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "title": {
+      "control": "text",
+      "description": "Titre du lien de téléchargement.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "innerDescription": {
+      "control": "text",
+      "description": "contenu HTML injecté dans le slot description.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "href": {
+      "control": "text",
+      "description": "URL du fichier à télécharger.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "extension": {
+      "control": "select",
+      "options": [
+        "pdf",
+        "doc",
+        "docx",
+        "xls",
+        "xlsx",
+        "ppt",
+        "pptx",
+        "csv",
+        "zip",
+        "jpg",
+        "jpeg",
+        "png",
+        "gif"
+      ],
+      "description": "Extension du fichier à télécharger.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "fileSize": {
+      "control": "text",
+      "description": "Poids du fichier à télécharger.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "lang": {
+      "control": "text",
+      "description": "Langue du fichier à télécharger, obligatoire si différente de la langue du site.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "langCode": {
+      "control": "text",
+      "description": "Code de langue du fichier à télécharger, obligatoire si différent de la langue du site, au format BCP 47 (ex: “en” ou “en-GB”).",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "download": {
+      "control": "text",
+      "description": "Nom du fichier téléchargé.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "hasIcon": {
+      "control": "boolean",
+      "description": "Définit si on affiche une icône.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    }
+  },
+  "args": {
+    "id": "download",
+    "title": "Télécharger le document",
+    "innerDescription": "Description",
+    "href": "https://www.example.com",
+    "hasIcon": false
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {
+        "title": "Télécharger le document",
+        "innerDescription": "Description du lien",
+        "href": "https://www.example.com",
+        "extension": "pdf",
+        "fileSize": "16 Mo"
+      }
+    },
+    {
+      "name": "MultiLine",
+      "args": {
+        "title": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras posuere consectetur lectus non vehicula. Etiam urna orci, placerat lobortis blandit ut, rutrum non nulla.",
+        "innerDescription": "Cras consequat lectus nec urna accumsan pellentesque. Nunc urna augue, feugiat a nulla nec, pharetra cursus quam. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vivamus fermentum facilisis dolor, dictum gravida dui mollis vitae.",
+        "href": "https://www.example.com",
+        "extension": "pdf",
+        "fileSize": "16 Mo",
+        "lang": "english",
+        "langCode": "en-EN"
+      }
+    }
+  ]
+}

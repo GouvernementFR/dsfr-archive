@@ -1,0 +1,143 @@
+{
+  "title": "component/media/visual",
+  "component": "FrVisual",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-visual-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "src": {
+      "control": "text",
+      "description": "URL de la source de l'image.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "alt": {
+      "control": "text",
+      "description": "Texte alternatif de l'image.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "text": {
+      "control": "text",
+      "description": "Crédit et légende de l'image.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "isAi": {
+      "control": "boolean",
+      "description": "Indique si l'image est générée par intelligence artificielle.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "hasTranscription": {
+      "control": "boolean",
+      "description": "Affiche le bouton de transcription.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "aspectRatio": {
+      "control": "select",
+      "options": [
+        "32-9",
+        "16-9",
+        "3-2",
+        "4-3",
+        "1-1",
+        "3-4",
+        "2-3",
+        "9-16"
+      ],
+      "description": "Ratio de l'aspect de l'image.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "transcriptionId": {
+      "control": "text",
+      "description": "Identifiant de la transcription associée.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "margin": {
+      "control": "text",
+      "description": "Marge appliquée au visuel.",
+      "table": {
+        "category": "space",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "src": "assets/img-placeholder.png",
+    "alt": "lorem ipsum dolor sit amet",
+    "text": "légende avec <a href=\"#\">crédits</a>",
+    "isAi": false,
+    "hasTranscription": false
+  },
+  "stories": [
+    {
+      "name": "Basic",
+      "args": {
+        "src": "assets/img-placeholder.png",
+        "alt": "lorem ipsum dolor sit amet",
+        "text": "légende avec <a href=\"#\">crédits</a>"
+      }
+    },
+    {
+      "name": "WithAspectRatio",
+      "args": {
+        "src": "assets/img-placeholder.png",
+        "alt": "lorem ipsum dolor sit amet",
+        "text": "légende avec <a href=\"#\">crédits</a>",
+        "aspectRatio": "16-9"
+      }
+    },
+    {
+      "name": "WithAI",
+      "args": {
+        "src": "assets/img-placeholder.png",
+        "alt": "lorem ipsum dolor sit amet",
+        "text": "légende avec <a href=\"#\">crédits</a>",
+        "isAi": true
+      }
+    },
+    {
+      "name": "WithTranscription",
+      "args": {
+        "src": "assets/img-placeholder.png",
+        "alt": "lorem ipsum dolor sit amet",
+        "text": "légende avec <a href=\"#\">crédits</a>",
+        "transcriptionId": "transcription-visual-id",
+        "hasTranscription": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{% set level = level|default(null) %}
+{% set margin = margin|default(null) %}
+
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<div
+  {{
+  html_attr({
+    class: 'fr-accordion',
+    'data-fr-margin': margin,
+    'data-fr-level': level
+  })
+  }}
+>
+  {{ __dsfr_slot_content|raw }}
+</div>

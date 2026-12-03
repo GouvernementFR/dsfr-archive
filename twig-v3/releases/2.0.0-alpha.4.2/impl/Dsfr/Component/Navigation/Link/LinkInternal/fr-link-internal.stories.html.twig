@@ -1,0 +1,22 @@
+{% set is_current = isCurrent|default(false) %}
+{% set disabled = disabled|default(false) %}
+{% set href = href|default(null) %}
+{% set icon = icon|default(null) %}
+{% set icon_place = iconPlace|default('none') %}
+{% set class_list = classList|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Component/Navigation/Link/LinkInternal/fr-link-internal.html.twig'
+  with {
+    href: href,
+    iconPlace: icon_place,
+    icon: icon,
+    isCurrent: is_current,
+    disabled: disabled,
+    inner_html: inner_html
+  } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

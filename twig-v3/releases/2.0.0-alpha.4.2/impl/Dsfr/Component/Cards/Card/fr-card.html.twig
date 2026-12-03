@@ -1,0 +1,51 @@
+{% set axis = axis|default('block') %}
+{% set variant = variant|default('outline') %}
+{% set class_list = classList|default(null) %}
+
+{% set has_slot = block('content')|trim is not empty %}
+{% set has_header = block('named_header')|trim is not empty %}
+{% set has_footer = block('named_footer')|trim is not empty %}
+{% set card_class =
+  ['fr-card']|merge(class_list|default([]))|filter(c => c is not empty)
+%}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+{% set __dsfr_slot_named_footer %}
+  {% block named_footer %}
+
+  {% endblock %}
+{% endset %}
+{% set __dsfr_slot_named_header %}
+  {% block named_header %}
+
+  {% endblock %}
+{% endset %}
+
+<div
+  {{
+  html_attr({
+    class: card_class,
+    'data-fr-axis': axis,
+    'data-fr-variant': variant
+  })
+  }}
+>
+  {% if has_slot %}
+    <div {{ html_attr({ class: 'fr-card-part-body' }) }}>
+      {{ __dsfr_slot_content|raw }}
+    </div>
+  {% endif %}
+
+  {% if has_footer %}
+    <div {{ html_attr({ class: 'fr-card-part-footer' }) }}>
+      {{ __dsfr_slot_named_footer|raw }}
+    </div>
+  {% endif %}
+
+  {% if has_header %}
+    {{ __dsfr_slot_named_header|raw }}
+  {% endif %}
+</div>

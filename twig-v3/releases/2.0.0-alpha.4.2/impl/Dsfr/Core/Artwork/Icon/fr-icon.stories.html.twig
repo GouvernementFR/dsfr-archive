@@ -1,0 +1,11 @@
+{% set icon = icon %}
+{% set font_weight = fontWeight|default(null) %}
+{% set style_size = styleSize|default(null) %}
+{% set margin = margin|default(null) %}
+
+{% include 'Dsfr/Core/Artwork/Icon/fr-icon.html.twig' with {
+  icon: icon,
+  fontWeight: font_weight,
+  styleSize: style_size,
+  margin: margin
+} only %}

@@ -1,0 +1,20 @@
+{
+  "title": "component/preferences/appearance",
+  "component": "FrAppearance",
+  "parameters": {
+    "layout": "fullscreen",
+    "server": {
+      "id": "fr-appearance-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {},
+  "stories": [
+    {
+      "name": "Default",
+      "args": {}
+    }
+  ]
+}

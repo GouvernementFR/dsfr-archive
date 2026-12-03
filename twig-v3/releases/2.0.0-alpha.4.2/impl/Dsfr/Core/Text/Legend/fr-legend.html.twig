@@ -1,0 +1,36 @@
+{% set element = element|default(null) %}
+{% set hint = hint|default(null) %}
+{% set attrs = attrs|default(null) %}
+
+{% set HEADING_TAG_NAMES = {
+  h2: 'h2',
+  h3: 'h3',
+  h4: 'h4',
+  h5: 'h5',
+  h6: 'h6',
+  span: 'span'
+} %}
+{% set heading_tag = HEADING_TAG_NAMES[element]|default('span') %}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<legend {{ html_attr(html_forward_attrs(attrs), { class: 'fr-legend' }) }}>
+  {% set opening_heading_tag = '<' ~ heading_tag %}
+  {% set ending_heading_tag = '</' ~ heading_tag ~ '>' %}
+  {{ opening_heading_tag|raw }}
+  {{ html_attr({ class: 'fr-legend-text' }) }}
+  >
+  {{ __dsfr_slot_content|raw }}
+  {{ ending_heading_tag|raw }}
+
+  {% if hint %}
+    {% embed 'Dsfr/Core/Text/Hint/fr-hint.html.twig' with { hint: hint } only %}
+      {% block content %}
+        {{ hint }}
+      {% endblock %}
+    {% endembed %}
+  {% endif %}
+</legend>

@@ -1,0 +1,93 @@
+{
+  "title": "core/native/native-textarea",
+  "component": "FrNativeTextarea",
+  "parameters": {
+    "layout": "fullscreen",
+    "server": {
+      "id": "fr-native-textarea-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "resize": {
+      "control": "select",
+      "options": [
+        "none",
+        "both",
+        "horizontal",
+        "vertical"
+      ],
+      "description": "Définit si le textarea peut changer de taille.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "invalid": {
+      "control": "boolean",
+      "description": "Ajoute aria-invalid=\"true\" sur l'input.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "disabled": {
+      "control": "boolean",
+      "description": "Indique si l'input est désactivé.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "readonly": {
+      "control": "boolean",
+      "description": "Indique si l'input est en lecture seule.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    }
+  },
+  "args": {
+    "resize": "none",
+    "invalid": false,
+    "disabled": false,
+    "readonly": false
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    },
+    {
+      "name": "WithResize",
+      "args": {
+        "resize": "both"
+      }
+    },
+    {
+      "name": "Invalid",
+      "args": {
+        "invalid": true
+      }
+    },
+    {
+      "name": "Disabled",
+      "args": {
+        "disabled": true
+      }
+    },
+    {
+      "name": "Readonly",
+      "args": {
+        "readonly": true
+      }
+    }
+  ]
+}

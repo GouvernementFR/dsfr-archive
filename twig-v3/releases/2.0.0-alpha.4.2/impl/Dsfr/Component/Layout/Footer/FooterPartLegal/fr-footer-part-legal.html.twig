@@ -1,0 +1,48 @@
+{% set manage_cookie = manageCookie|default(false) %}
+{% set display_parameters = displayParameters|default(false) %}
+
+{% set legal_cookies = 'footer.bottom.cookies'|trans({}, 'dsfr') %}
+{% set legal_display = 'footer.bottom.display'|trans({}, 'dsfr') %}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<ul {{ html_attr({ class: 'fr-footer-part-legal' }) }}>
+  {{ __dsfr_slot_content|raw }}
+
+  {% if manage_cookie %}
+    <li>
+      {% embed 'Dsfr/Component/Action/Button/fr-button.html.twig'
+        with {
+          classList: ['fr-footer-button'],
+          variant: 'minimal',
+          legal_cookies: legal_cookies
+        } only
+      %}
+        {% block content %}
+          {{ legal_cookies }}
+        {% endblock %}
+      {% endembed %}
+    </li>
+  {% endif %}
+
+  {% if display_parameters %}
+    <li>
+      {% embed 'Dsfr/Component/Action/Button/fr-button.html.twig'
+        with {
+          classList: ['fr-footer-button'],
+          variant: 'minimal',
+          icon: 'sun',
+          iconPlace: 'start',
+          legal_display: legal_display
+        } only
+      %}
+        {% block content %}
+          {{ legal_display }}
+        {% endblock %}
+      {% endembed %}
+    </li>
+  {% endif %}
+</ul>

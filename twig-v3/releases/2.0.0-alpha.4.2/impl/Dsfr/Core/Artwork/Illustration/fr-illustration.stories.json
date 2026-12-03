@@ -1,0 +1,42 @@
+{
+  "title": "core/artwork/illustration",
+  "component": "FrIllustration",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-illustration-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "src": {
+      "control": "text",
+      "description": "Source de l'illustration.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "width": {
+      "control": "text",
+      "description": "Largeur de l'illustration en pixels.",
+      "table": {
+        "type": {
+          "summary": "integer"
+        }
+      }
+    }
+  },
+  "args": {
+    "src": "assets/illustration-placeholder.svg"
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

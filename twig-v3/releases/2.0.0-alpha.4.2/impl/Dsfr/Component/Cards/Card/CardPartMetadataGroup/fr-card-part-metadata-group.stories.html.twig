@@ -1,0 +1,42 @@
+{% set axis = axis|default('block') %}
+{% set metadata_1_icon_name = metadata1IconName|default(null) %}
+{% set metadata_1_inner_html = metadata1InnerHtml|default(null) %}
+{% set metadata_2_icon_name = metadata2IconName|default(null) %}
+{% set metadata_2_inner_html = metadata2InnerHtml|default(null) %}
+
+{% embed 'Dsfr/Component/Cards/Card/CardPartMetadataGroup/fr-card-part-metadata-group.html.twig'
+  with {
+    axis: axis,
+    metadata_1_icon_name: metadata_1_icon_name,
+    metadata_1_inner_html: metadata_1_inner_html,
+    metadata_2_icon_name: metadata_2_icon_name,
+    metadata_2_inner_html: metadata_2_inner_html
+  } only
+%}
+  {% block content %}
+    {% embed 'Dsfr/Component/Cards/Card/CardPartMetadata/fr-card-part-metadata.html.twig'
+      with {
+        iconName: metadata_1_icon_name,
+        metadata_1_inner_html: metadata_1_inner_html
+      } only
+    %}
+      {% block content %}
+        {% if metadata_1_inner_html %}{{
+          metadata_1_inner_html|sanitize_html
+        }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+    {% embed 'Dsfr/Component/Cards/Card/CardPartMetadata/fr-card-part-metadata.html.twig'
+      with {
+        iconName: metadata_2_icon_name,
+        metadata_2_inner_html: metadata_2_inner_html
+      } only
+    %}
+      {% block content %}
+        {% if metadata_2_inner_html %}{{
+          metadata_2_inner_html|sanitize_html
+        }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}

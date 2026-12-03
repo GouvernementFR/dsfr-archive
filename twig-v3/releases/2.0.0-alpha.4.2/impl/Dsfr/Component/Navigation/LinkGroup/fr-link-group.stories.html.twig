@@ -1,0 +1,107 @@
+{% set axis = axis|default(null) %}
+{% set gap = gap|default(null) %}
+{% set icon_place = iconPlace|default('none') %}
+{% set is_list = isList|default(false) %}
+{% set margin = margin|default(null) %}
+{% set link_kind = linkKind|default(null) %}
+{% set link_1_label = link1Label|default(null) %}
+{% set link_1_href = link1Href|default(null) %}
+{% set link_1_icon = link1Icon|default(null) %}
+{% set link_2_label = link2Label|default(null) %}
+{% set link_2_href = link2Href|default(null) %}
+{% set link_2_icon = link2Icon|default(null) %}
+{% set link_3_label = link3Label|default(null) %}
+{% set link_3_href = link3Href|default(null) %}
+{% set link_3_icon = link3Icon|default(null) %}
+
+{% embed 'Dsfr/Component/Navigation/LinkGroup/fr-link-group.html.twig'
+  with {
+    axis: axis,
+    gap: gap,
+    margin: margin,
+    iconPlace: icon_place,
+    isList: is_list,
+    link_kind: link_kind,
+    link_1_href: link_1_href,
+    link_1_label: link_1_label,
+    link_1_icon: link_1_icon,
+    icon_place: icon_place,
+    link_2_href: link_2_href,
+    link_2_label: link_2_label,
+    link_2_icon: link_2_icon,
+    link_3_href: link_3_href,
+    link_3_label: link_3_label,
+    link_3_icon: link_3_icon
+  } only
+%}
+  {% block content %}
+    {% if link_kind == 'external' %}
+      {% embed 'Dsfr/Component/Navigation/Link/LinkExternal/fr-link-external.html.twig'
+        with { href: link_1_href, link_1_label: link_1_label } only
+      %}
+        {% block content %}
+          {% if link_1_label %}{{ link_1_label|sanitize_html }}{% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% else %}
+      {% embed 'Dsfr/Component/Navigation/Link/LinkInternal/fr-link-internal.html.twig'
+        with {
+          href: link_1_href,
+          icon: link_1_icon,
+          iconPlace: icon_place,
+          link_1_label: link_1_label
+        } only
+      %}
+        {% block content %}
+          {% if link_1_label %}{{ link_1_label|sanitize_html }}{% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if link_kind == 'external' %}
+      {% embed 'Dsfr/Component/Navigation/Link/LinkExternal/fr-link-external.html.twig'
+        with { href: link_2_href, link_2_label: link_2_label } only
+      %}
+        {% block content %}
+          {% if link_2_label %}{{ link_2_label|sanitize_html }}{% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% else %}
+      {% embed 'Dsfr/Component/Navigation/Link/LinkInternal/fr-link-internal.html.twig'
+        with {
+          href: link_2_href,
+          icon: link_2_icon,
+          iconPlace: icon_place,
+          link_2_label: link_2_label
+        } only
+      %}
+        {% block content %}
+          {% if link_2_label %}{{ link_2_label|sanitize_html }}{% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if link_kind == 'external' %}
+      {% embed 'Dsfr/Component/Navigation/Link/LinkExternal/fr-link-external.html.twig'
+        with { href: link_3_href, link_3_label: link_3_label } only
+      %}
+        {% block content %}
+          {% if link_3_label %}{{ link_3_label|sanitize_html }}{% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% else %}
+      {% embed 'Dsfr/Component/Navigation/Link/LinkInternal/fr-link-internal.html.twig'
+        with {
+          href: link_3_href,
+          icon: link_3_icon,
+          iconPlace: icon_place,
+          link_3_label: link_3_label
+        } only
+      %}
+        {% block content %}
+          {% if link_3_label %}{{ link_3_label|sanitize_html }}{% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+  {% endblock %}
+{% endembed %}

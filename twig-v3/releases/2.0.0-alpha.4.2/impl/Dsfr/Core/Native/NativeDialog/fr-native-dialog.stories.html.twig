@@ -1,0 +1,27 @@
+{% set id = id|default(null) %}
+{% set closed_by = closedBy|default(null) %}
+
+<button
+  {{ html_attr({ type: 'button', commandfor: id, command: 'show-modal' }) }}
+>
+  Ouvrir la fenêtre
+</button>
+<dialog
+  {{
+  html_attr({ id: id, closedby: closed_by, 'aria-label': 'Dialogue natif' })
+  }}
+>
+  <div>
+    <p>
+      Ce dialogue permet de tester la fermeture par clic extérieur, par Échap ou
+      par bouton selon la valeur de closedby.
+    </p>
+    <button
+      {{
+      html_attr({ type: 'button', commandfor: id, command: 'request-close' })
+      }}
+    >
+      Fermer
+    </button>
+  </div>
+</dialog>

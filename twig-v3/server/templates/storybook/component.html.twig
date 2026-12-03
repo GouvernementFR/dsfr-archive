@@ -1,0 +1,5 @@
+{% extends "@storybook/base.html.twig" %}
+
+{% block component %}
+    {{ component(name, args | default([])) }}
+{% endblock %}

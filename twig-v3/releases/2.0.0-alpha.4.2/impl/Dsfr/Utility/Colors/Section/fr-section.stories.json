@@ -1,0 +1,123 @@
+{
+  "title": "utility/colors/section",
+  "component": "FrSection",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-section-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "id": {
+      "control": "text",
+      "description": "Identifiant de la section",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "emphasis": {
+      "control": "select",
+      "options": [
+        "standard",
+        "soft",
+        "strong",
+        "none"
+      ],
+      "description": "Attribut emphasis de la section",
+      "table": {
+        "type": {
+          "summary": "select"
+        }
+      }
+    },
+    "family": {
+      "control": "select",
+      "options": [
+        "ardoise",
+        "cacao",
+        "cannelle",
+        "coquelicot",
+        "caramel",
+        "moutarde",
+        "citron",
+        "fougere",
+        "sapin",
+        "emeraude",
+        "lagon",
+        "ocean",
+        "saphir",
+        "lavande",
+        "guimauve"
+      ],
+      "description": "Attribut family de la section",
+      "table": {
+        "type": {
+          "summary": "select"
+        }
+      }
+    },
+    "margin": {
+      "control": "text",
+      "description": "Marge autour de la section.",
+      "table": {
+        "category": "space",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "gradient": {
+      "control": "boolean",
+      "description": "Active un dégradé de fond sur la section.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    }
+  },
+  "args": {
+    "id": "section-id",
+    "emphasis": "standard",
+    "gradient": false
+  },
+  "stories": [
+    {
+      "name": "SectionStandard",
+      "args": {
+        "id": "section-emphasis-standard",
+        "emphasis": "standard",
+        "family": "sapin"
+      }
+    },
+    {
+      "name": "SectionEmphasisSoft",
+      "args": {
+        "id": "section-emphasis-soft",
+        "emphasis": "soft",
+        "family": "sapin"
+      }
+    },
+    {
+      "name": "SectionEmphasisStrong",
+      "args": {
+        "id": "section-emphasis-strong",
+        "emphasis": "strong",
+        "family": "sapin"
+      }
+    },
+    {
+      "name": "SectionEmphasisNone",
+      "args": {
+        "id": "section-emphasis-none",
+        "emphasis": "none",
+        "family": "sapin"
+      }
+    }
+  ]
+}

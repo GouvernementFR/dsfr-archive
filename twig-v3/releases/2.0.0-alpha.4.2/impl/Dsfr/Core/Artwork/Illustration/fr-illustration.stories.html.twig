@@ -1,0 +1,7 @@
+{% set src = src %}
+{% set width = width|default(null) %}
+
+{% include 'Dsfr/Core/Artwork/Illustration/fr-illustration.html.twig' with {
+  src: src,
+  width: width
+} only %}

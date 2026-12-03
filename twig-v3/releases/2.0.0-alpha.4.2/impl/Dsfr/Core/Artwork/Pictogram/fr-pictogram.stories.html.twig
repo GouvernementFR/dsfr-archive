@@ -1,0 +1,9 @@
+{% set pictogram = pictogram|default('placeholder') %}
+{% set size = size|default(80) %}
+{% set margin = margin|default(null) %}
+
+{% include 'Dsfr/Core/Artwork/Pictogram/fr-pictogram.html.twig' with {
+  pictogram: pictogram,
+  margin: margin,
+  size: size
+} only %}

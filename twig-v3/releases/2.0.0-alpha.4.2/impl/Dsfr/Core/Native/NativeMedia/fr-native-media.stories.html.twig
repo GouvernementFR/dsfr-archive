@@ -1,0 +1,31 @@
+{% set element = element|default(null) %}
+{% set src = src|default(null) %}
+{% set alt = alt|default(null) %}
+{% set aspect_ratio = aspectRatio|default(null) %}
+
+{% if element == 'img' %}
+  <img
+    {{
+    html_attr({ src: src, alt: alt, 'data-fr-aspect-ratio': aspect_ratio })
+    }}
+  />
+{% elseif element == 'video' %}
+  <video
+    {{
+    html_attr({ src: src, alt: alt, 'data-fr-aspect-ratio': aspect_ratio })
+    }}
+  ></video>
+{% elseif element == 'svg' %}
+  <svg
+    {{
+    html_attr({
+      xmlns: 'http://www.w3.org/2000/svg',
+      'data-fr-aspect-ratio': aspect_ratio
+    })
+    }}
+  >
+    <image
+      {{ html_attr({ href: src, x: 0, y: 0, width: '100%', height: '100%' }) }}
+    ></image>
+  </svg>
+{% endif %}

@@ -1,0 +1,59 @@
+{% set home_label = homeLabel|default(null) %}
+{% set home_href = homeHref|default('/') %}
+{% set is_home = isHome|default(false) %}
+{% set current_label = currentLabel|default(null) %}
+{% set segments = segments|default(null) %}
+
+{% set aria_label = 'breadcrumb.aria.nav'|trans({}, 'dsfr') %}
+{% macro computed_home_label_macro(home_label) %}
+  {% if home_label %}
+    {{ home_label }}
+  {% else %}
+    'breadcrumb.text.home'|trans({}, 'dsfr')
+  {% endif %}
+{% endmacro %}
+{% from 'Dsfr/Component/Navigation/Breadcrumb/fr-breadcrumb.html.twig' import
+  computed_home_label_macro
+%}
+{% set macro_output = computed_home_label_macro(home_label)|trim %}
+{% set computed_home_label = (macro_output ~ '')|default(null) %}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<nav {{ html_attr({ class: 'fr-breadcrumb', 'aria-label': aria_label }) }}>
+  {% if is_home %}
+    <span {{ html_attr({ 'aria-current': 'page' }) }}>
+      {{ computed_home_label }}
+    </span>
+  {% else %}
+    {% embed 'Dsfr/Component/Navigation/Link/LinkInternal/fr-link-internal.html.twig'
+      with { href: home_href, computed_home_label: computed_home_label } only
+    %}
+      {% block content %}
+        {{ computed_home_label }}
+      {% endblock %}
+    {% endembed %}
+    <span {{ html_attr({ class: 'fr-breadcrumb-truncature', tabindex: -1 }) }}>
+
+    </span>
+    <ol {{ html_attr({ class: 'fr-breadcrumb-list' }) }}>
+      {% for segment in segments %}
+        <li>
+          {% include 'Dsfr/Component/Navigation/BreadcrumbItem/fr-breadcrumb-item.html.twig' with {
+            pathname: html_pick_value(segment, 'pathname'),
+            label: html_pick_value(segment, 'label')
+          } only %}
+        </li>
+      {% endfor %}
+      {{ __dsfr_slot_content|raw }}
+      <li>
+        <span {{ html_attr({ 'aria-current': 'page' }) }}>
+          {{ current_label }}
+        </span>
+      </li>
+    </ol>
+  {% endif %}
+</nav>

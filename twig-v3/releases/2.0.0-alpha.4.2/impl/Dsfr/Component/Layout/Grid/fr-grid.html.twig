@@ -1,0 +1,14 @@
+{% set gap = gap|default(null) %}
+{% set breadth = breadth|default(null) %}
+
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<div {{ html_attr({ class: 'fr-grid', 'data-fr-breadth': breadth }) }}>
+  <div {{ html_attr({ class: 'fr-grid-inner', 'data-fr-gap': gap }) }}>
+    {{ __dsfr_slot_content|raw }}
+  </div>
+</div>

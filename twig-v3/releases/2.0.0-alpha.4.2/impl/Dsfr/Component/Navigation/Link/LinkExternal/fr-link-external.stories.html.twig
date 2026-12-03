@@ -1,0 +1,13 @@
+{% set href = href|default(null) %}
+{% set disabled = disabled|default(false) %}
+{% set rel = rel|default(null) %}
+{% set class_list = classList|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Component/Navigation/Link/LinkExternal/fr-link-external.html.twig'
+  with { href: href, rel: rel, disabled: disabled, inner_html: inner_html } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

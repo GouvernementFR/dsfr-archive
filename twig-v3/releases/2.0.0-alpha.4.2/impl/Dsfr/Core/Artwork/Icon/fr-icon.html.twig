@@ -1,0 +1,34 @@
+{% set icon = icon %}
+{% set font_weight = fontWeight|default(null) %}
+{% set style_size = styleSize|default(null) %}
+{% set margin = margin|default(null) %}
+
+{% set icon_href = useDSFRConfig()['config'].artwork.icon.path ~ icon
+  ~ '.svg#icon'
+%}
+
+<span
+  {{
+  html_attr({
+    class: 'fr-icon',
+    'data-fr-margin': margin,
+    'data-fr-style-size': style_size,
+    'data-fr-font-weight': font_weight
+  })
+  }}
+>
+  <svg
+    {{
+    html_attr({
+      xmlns: 'http://www.w3.org/2000/svg',
+      viewBox: '0 0 24 24',
+      width: '24',
+      height: '24',
+      focusable: 'false',
+      'aria-hidden': 'true'
+    })
+    }}
+  >
+    <use {{ html_attr({ href: icon ? icon_href : null }) }} />
+  </svg>
+</span>

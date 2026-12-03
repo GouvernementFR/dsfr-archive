@@ -1,0 +1,28 @@
+{% set margin = margin|default(null) %}
+{% set text_h1 = textH1|default(null) %}
+{% set text_h2 = textH2|default(null) %}
+{% set text_h3 = textH3|default(null) %}
+{% set text_h4 = textH4|default(null) %}
+{% set text_h5 = textH5|default(null) %}
+{% set text_h6 = textH6|default(null) %}
+
+<div>
+  <h1 {{ html_attr({ 'data-fr-margin': margin }) }}>
+    {{ text_h1|sanitize_html }}
+  </h1>
+  <h2 {{ html_attr({ 'data-fr-margin': margin }) }}>
+    {{ text_h2|sanitize_html }}
+  </h2>
+  <h3 {{ html_attr({ 'data-fr-margin': margin }) }}>
+    {{ text_h3|sanitize_html }}
+  </h3>
+  <h4 {{ html_attr({ 'data-fr-margin': margin }) }}>
+    {{ text_h4|sanitize_html }}
+  </h4>
+  <h5 {{ html_attr({ 'data-fr-margin': margin }) }}>
+    {{ text_h5|sanitize_html }}
+  </h5>
+  <h6 {{ html_attr({ 'data-fr-margin': margin }) }}>
+    {{ text_h6|sanitize_html }}
+  </h6>
+</div>

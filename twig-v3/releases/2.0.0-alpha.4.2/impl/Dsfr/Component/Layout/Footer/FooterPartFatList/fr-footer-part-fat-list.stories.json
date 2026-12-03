@@ -1,0 +1,71 @@
+{
+  "title": "component/layout/footer/footer-part-fat-list",
+  "component": "FrFooterPartFatList",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-footer-part-fat-list-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "title": {
+      "control": "text",
+      "description": "Titre de la colonne.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "href": {
+      "control": "text",
+      "description": "URL du titre. Absente, le titre n’est pas un lien.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "titleElement": {
+      "control": "select",
+      "options": [
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "p"
+      ],
+      "description": "Balise HTML du titre de la colonne.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "innerHtml": {
+      "control": "text",
+      "description": "Contenu HTML des liens, injecté dans la liste.",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "title": "Lien de categorie",
+    "href": "#",
+    "innerHtml": "<li><a class=\"fr-link\" href=\"#\">Lien de navigation</a></li> <li><a class=\"fr-link\" href=\"#\" rel=\"noopener noreferrer external\" target=\"_blank\">Lien externe<span class=\"fr-sr-only\">&nbsp;-&nbsp;Nouvelle fenêtre</span></a></li> <li><a class=\"fr-link\" href=\"#\">Lien de navigation</a></li> <li><a class=\"fr-link\" href=\"#\">Lien de navigation</a></li>"
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

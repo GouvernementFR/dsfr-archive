@@ -1,0 +1,26 @@
+{% set is_current = isCurrent|default(false) %}
+{% set disabled = disabled|default(false) %}
+{% set href = href|default(null) %}
+{% set icon = icon|default(null) %}
+{% set icon_place = iconPlace|default('none') %}
+{% set margin = margin|default(null) %}
+{% set variant = variant|default(null) %}
+{% set intent = intent|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Component/Action/Button/ButtonLinkInternal/fr-button-link-internal.html.twig'
+  with {
+    href: href,
+    disabled: disabled,
+    icon: icon,
+    iconPlace: icon_place,
+    margin: margin,
+    variant: variant,
+    intent: intent,
+    inner_html: inner_html
+  } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

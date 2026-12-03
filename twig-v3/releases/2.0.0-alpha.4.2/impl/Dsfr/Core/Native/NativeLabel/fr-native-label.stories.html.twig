@@ -1,0 +1,9 @@
+{% set inner_html = innerHtml|default(null) %}
+{% set input = input|default(null) %}
+
+{% if input == 'checkbox' %}
+  <input {{ html_attr({ type: 'checkbox', id: 'checkbox' }) }} />
+{% elseif input == 'radio' %}
+  <input {{ html_attr({ type: 'radio', id: 'radio' }) }} />
+{% endif %}
+<label>{{ inner_html|sanitize_html }}</label>

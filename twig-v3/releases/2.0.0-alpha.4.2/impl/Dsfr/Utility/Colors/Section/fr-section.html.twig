@@ -1,0 +1,34 @@
+{% set id = id|default(null) %}
+{% set emphasis = emphasis|default(null) %}
+{% set family = family|default(null) %}
+{% set margin = margin|default(null) %}
+{% set gradient = gradient|default(false) %}
+{% set class_list = classList|default(null) %}
+{% set attrs = attrs|default(null) %}
+
+{% set section_class =
+  ['fr-section']|merge(class_list|default([]))|filter(c => c is not empty)
+%}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<div
+  {{
+  html_attr(
+    html_forward_attrs(attrs),
+    {
+      class: section_class,
+      'data-fr-emphasis': emphasis,
+      'data-fr-family': family,
+      'data-fr-margin': margin,
+      'data-fr-gradient': gradient ? '' : null,
+      id: id
+    }
+  )
+  }}
+>
+  {{ __dsfr_slot_content|raw }}
+</div>

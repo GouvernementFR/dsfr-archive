@@ -1,0 +1,109 @@
+{
+  "title": "core/text/display",
+  "component": "FrDisplay",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-display-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "element": {
+      "control": "select",
+      "options": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "p"
+      ],
+      "description": "Élément HTML rendu.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "level": {
+      "control": "select",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "description": "Variante visuelle du display (1 à 5).",
+      "table": {
+        "type": {
+          "summary": "integer"
+        }
+      }
+    },
+    "margin": {
+      "control": "text",
+      "description": "Marge autour du display.",
+      "table": {
+        "category": "space",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "innerHtml": {
+      "control": "text",
+      "description": "contenu HTML injecté dans le slot",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "innerHtml": "Display"
+  },
+  "stories": [
+    {
+      "name": "Display3",
+      "args": {
+        "level": 3,
+        "innerHtml": "<svg class=\"fr-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" focusable=\"false\" aria-hidden=\"true\"><use href=\"./icons/sun.svg#icon\"></use></svg> Lorem ipsum dolor sit amet, <a href=\"#\">consectetur</a> adipiscing elit."
+      }
+    },
+    {
+      "name": "Display1",
+      "args": {
+        "level": 1,
+        "innerHtml": "<svg class=\"fr-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" focusable=\"false\" aria-hidden=\"true\"><use href=\"./icons/sun.svg#icon\"></use></svg> Lorem ipsum dolor sit amet, <a href=\"#\">consectetur</a> adipiscing elit."
+      }
+    },
+    {
+      "name": "Display2",
+      "args": {
+        "level": 2,
+        "innerHtml": "<svg class=\"fr-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" focusable=\"false\" aria-hidden=\"true\"><use href=\"./icons/sun.svg#icon\"></use></svg> Lorem ipsum dolor sit amet, <a href=\"#\">consectetur</a> adipiscing elit."
+      }
+    },
+    {
+      "name": "Display4",
+      "args": {
+        "level": 4,
+        "innerHtml": "<svg class=\"fr-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" focusable=\"false\" aria-hidden=\"true\"><use href=\"./icons/sun.svg#icon\"></use></svg> Lorem ipsum dolor sit amet, <a href=\"#\">consectetur</a> adipiscing elit."
+      }
+    },
+    {
+      "name": "Display5",
+      "args": {
+        "level": 5,
+        "innerHtml": "<svg class=\"fr-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" focusable=\"false\" aria-hidden=\"true\"><use href=\"./icons/sun.svg#icon\"></use></svg> Lorem ipsum dolor sit amet, <a href=\"#\">consectetur</a> adipiscing elit."
+      }
+    }
+  ]
+}

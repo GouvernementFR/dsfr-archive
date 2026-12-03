@@ -1,0 +1,32 @@
+{% set element = element|default('p') %}
+{% set level = level|default(null) %}
+{% set margin = margin|default(null) %}
+
+{% set HEADING_TAG_NAMES = {
+  h1: 'h1',
+  h2: 'h2',
+  h3: 'h3',
+  h4: 'h4',
+  h5: 'h5',
+  h6: 'h6',
+  p: 'p'
+} %}
+{% set heading_tag = HEADING_TAG_NAMES[element]|default('p') %}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+{% set opening_heading_tag = '<' ~ heading_tag %}
+{% set ending_heading_tag = '</' ~ heading_tag ~ '>' %}
+{{ opening_heading_tag|raw }}
+{{ html_attr({ class: 'fr-display' }) }}
+{% if level is not null %}
+  {{ html_attr({ 'data-fr-level': level }) }}
+{% endif %}
+{% if margin is not null %}
+  {{ html_attr({ 'data-fr-margin': margin }) }}
+{% endif %}>
+{{ __dsfr_slot_content|raw }}
+{{ ending_heading_tag|raw }}

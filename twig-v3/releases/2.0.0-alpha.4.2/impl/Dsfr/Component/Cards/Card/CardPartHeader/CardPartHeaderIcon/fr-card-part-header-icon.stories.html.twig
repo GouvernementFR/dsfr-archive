@@ -1,0 +1,7 @@
+{% set icon = icon %}
+{% set style_size = styleSize|default(null) %}
+
+{% include 'Dsfr/Component/Cards/Card/CardPartHeader/CardPartHeaderIcon/fr-card-part-header-icon.html.twig' with {
+  icon: icon,
+  styleSize: style_size
+} only %}

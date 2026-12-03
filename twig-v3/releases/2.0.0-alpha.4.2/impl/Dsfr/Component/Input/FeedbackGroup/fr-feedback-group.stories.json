@@ -1,0 +1,142 @@
+{
+  "title": "component/input/feedback-group",
+  "component": "FrFeedbackGroup",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-feedback-group-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "margin": {
+      "control": "text",
+      "description": "Marge autour du groupe de feedbacks.",
+      "table": {
+        "category": "space",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "feedback1Intent": {
+      "control": "select",
+      "options": [
+        "critical",
+        "caution",
+        "positive",
+        "info",
+        "highlight"
+      ],
+      "description": "Intention du premier feedback.",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "feedback1Html": {
+      "control": "text",
+      "description": "Contenu HTML du premier feedback.",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "feedback2Intent": {
+      "control": "select",
+      "options": [
+        "critical",
+        "caution",
+        "positive",
+        "info",
+        "highlight"
+      ],
+      "description": "Intention du deuxième feedback.",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "feedback2Html": {
+      "control": "text",
+      "description": "Contenu HTML du deuxième feedback.",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "feedback3Intent": {
+      "control": "select",
+      "options": [
+        "critical",
+        "caution",
+        "positive",
+        "info",
+        "highlight"
+      ],
+      "description": "Intention du troisième feedback.",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "feedback3Html": {
+      "control": "text",
+      "description": "Contenu HTML du troisième feedback.",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "feedback1Intent": "critical",
+    "feedback1Html": "Veuillez renseigner ce champ",
+    "feedback2Intent": "info",
+    "feedback2Html": "Format attendu : jj/mm/aaaa",
+    "feedback3Intent": "positive",
+    "feedback3Html": "Le format est valide"
+  },
+  "stories": [
+    {
+      "name": "Basic",
+      "args": {}
+    },
+    {
+      "name": "Errors",
+      "args": {
+        "feedback1Intent": "critical",
+        "feedback1Html": "Veuillez renseigner ce champ",
+        "feedback2Intent": "critical",
+        "feedback2Html": "Le format saisi est incorrect",
+        "feedback3Intent": "critical",
+        "feedback3Html": "La date doit être postérieure à aujourd'hui"
+      }
+    },
+    {
+      "name": "Mixed",
+      "args": {
+        "feedback1Intent": "critical",
+        "feedback1Html": "Veuillez renseigner ce champ",
+        "feedback2Intent": "caution",
+        "feedback2Html": "Vérifiez la cohérence des informations",
+        "feedback3Intent": "info",
+        "feedback3Html": "Format attendu : jj/mm/aaaa"
+      }
+    }
+  ]
+}

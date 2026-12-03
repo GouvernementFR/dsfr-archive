@@ -1,0 +1,5 @@
+storybook_controllers:
+    resource:
+        path: ../../src/Storybook/Controller/
+        namespace: Storybook\Controller
+    type: attribute

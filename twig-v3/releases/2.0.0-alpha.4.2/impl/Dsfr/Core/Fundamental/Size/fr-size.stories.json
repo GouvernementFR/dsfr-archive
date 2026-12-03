@@ -1,0 +1,35 @@
+{
+  "title": "core/fundamental/size",
+  "component": "FrSize",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-size-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "size": {
+      "control": "select",
+      "options": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "description": "Taille du composant.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

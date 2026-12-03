@@ -1,0 +1,15 @@
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<div {{ html_attr({ class: 'fr-footer-part-fat' }) }}>
+  {% embed 'Dsfr/Component/Layout/Grid/fr-grid.html.twig'
+    with { breadth: 4, gap: 4, __dsfr_slot_content: __dsfr_slot_content } only
+  %}
+    {% block content %}
+      {{ __dsfr_slot_content|raw }}
+    {% endblock %}
+  {% endembed %}
+</div>

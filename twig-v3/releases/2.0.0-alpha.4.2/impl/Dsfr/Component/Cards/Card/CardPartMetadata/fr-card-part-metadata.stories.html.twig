@@ -1,0 +1,10 @@
+{% set icon_name = iconName|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Component/Cards/Card/CardPartMetadata/fr-card-part-metadata.html.twig'
+  with { iconName: icon_name, inner_html: inner_html } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

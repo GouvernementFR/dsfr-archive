@@ -1,0 +1,150 @@
+{% set axis = axis|default('inline') %}
+{% set href = href|default('/') %}
+{% set issuer = issuer|default(null) %}
+{% set issuer_label = issuerLabel|default(null) %}
+{% set operator_name = operatorName|default(null) %}
+{% set operator_src = operatorSrc|default(null) %}
+{% set operator_ratio = operatorRatio|default(2) %}
+{% set service_title = serviceTitle|default(null) %}
+{% set service_description = serviceDescription|default(null) %}
+{% set is_footer = isFooter|default(false) %}
+
+{% macro issuer_sanitized_macro(issuer) %}
+  {% if not issuer %}
+    default
+  {% else %}
+    {{ issuer }}
+  {% endif %}
+{% endmacro %}
+{% from 'Dsfr/Component/Layout/Identity/fr-identity.html.twig' import
+  issuer_sanitized_macro
+%}
+{% set macro_output = issuer_sanitized_macro(issuer)|trim %}
+{% set issuer_sanitized = (macro_output ~ '')|default(null) %}
+{% set issuer_key = 'brand.text.' ~ issuer_sanitized %}
+{% set issuer_i18n = issuer_key|trans({}, 'dsfr') %}
+{% macro issuer_resolved_macro(issuer, issuer_i18n, issuer_label) %}
+  {% if
+    not issuer
+      or issuer == 'default'
+      or issuer == 'prime-minister'
+      or issuer == 'prime-minister-female'
+      or issuer == 'government' %}
+    {{ issuer_i18n }}
+  {% elseif issuer == 'custom' %}
+    {{ issuer_label }}
+  {% else %}
+    {{ issuer_i18n ~ ' ' ~ issuer_label }}
+  {% endif %}
+{% endmacro %}
+{% from 'Dsfr/Component/Layout/Identity/fr-identity.html.twig' import
+  issuer_resolved_macro
+%}
+{% set macro_output =
+  issuer_resolved_macro(issuer, issuer_i18n, issuer_label)|trim
+%}
+{% set issuer_resolved = (macro_output ~ '')|default(null) %}
+{% macro link_part_macro(service_title, operator_src) %}
+  {% if service_title %}
+    service
+  {% elseif operator_src %}
+    operator
+  {% else %}
+    brand
+  {% endif %}
+{% endmacro %}
+{% from 'Dsfr/Component/Layout/Identity/fr-identity.html.twig' import
+  link_part_macro
+%}
+{% set macro_output = link_part_macro(service_title, operator_src)|trim %}
+{% set link_part = (macro_output ~ '')|default(null) %}
+{% set home_aria = 'identity.aria.link'|trans({}, 'dsfr') %}
+{% set brand_aria = home_aria ~ ' - ' ~ issuer_resolved %}
+{% set operator_aria = home_aria ~ ' - ' ~ operator_name ~ ' - '
+  ~ issuer_resolved
+%}
+{% set service_aria = home_aria ~ ' - ' ~ service_title ~ ' - '
+  ~ issuer_resolved
+%}
+
+<div
+  {{
+  html_attr({
+    class: 'fr-identity',
+    'data-fr-axis': axis == 'block' ? axis : null
+  })
+  }}
+>
+  <div {{ html_attr({ class: 'fr-identity-brand' }) }}>
+    {% if link_part == 'brand' %}
+      <a {{ html_attr({ href: href, title: 'brand-title' }) }}>
+        {% include 'Dsfr/Core/Artwork/Brand/fr-brand.html.twig' with {
+          issuer: issuer,
+          issuerLabel: issuer_label
+        } only %}
+      </a>
+    {% else %}
+      {% include 'Dsfr/Core/Artwork/Brand/fr-brand.html.twig' with {
+        issuer: issuer,
+        issuerLabel: issuer_label
+      } only %}
+    {% endif %}
+  </div>
+
+  {% if operator_src %}
+    <div
+      {{
+      html_attr({
+        class: 'fr-identity-operator',
+        'data-fr-ratio': operator_ratio
+      })
+      }}
+    >
+      {% if link_part == 'operator' %}
+        <a {{ html_attr({ href: href, title: 'operator-title' }) }}>
+          <img
+            {{
+            html_attr({
+              class: 'fr-identity-img',
+              src: operator_src,
+              alt: operator_name
+            })
+            }}
+          />
+        </a>
+      {% else %}
+        <img
+          {{
+          html_attr({
+            class: 'fr-identity-img',
+            src: operator_src,
+            alt: operator_name
+          })
+          }}
+        />
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if service_title and not is_footer %}
+    <div {{ html_attr({ class: 'fr-identity-service' }) }}>
+      {% if link_part == 'service' %}
+        <a {{ html_attr({ href: href, title: service_aria }) }}>
+          <p {{ html_attr({ class: 'fr-identity-title' }) }}>
+            {{ service_title }}
+          </p>
+        </a>
+      {% else %}
+        <p {{ html_attr({ class: 'fr-identity-title' }) }}>
+          {{ service_title }}
+        </p>
+      {% endif %}
+
+      {% if service_description %}
+        <p {{ html_attr({ class: 'fr-identity-description' }) }}>
+          {{ service_description }}
+        </p>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>

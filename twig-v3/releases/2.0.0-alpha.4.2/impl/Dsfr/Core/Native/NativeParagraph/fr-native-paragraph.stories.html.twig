@@ -1,0 +1,5 @@
+{% set inner_html = innerHtml|default(null) %}
+
+<p>
+  {{ inner_html|sanitize_html }}
+</p>

@@ -1,0 +1,10 @@
+{% set hint = hint|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Core/Text/Label/fr-label.html.twig'
+  with { hint: hint, inner_html: inner_html } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

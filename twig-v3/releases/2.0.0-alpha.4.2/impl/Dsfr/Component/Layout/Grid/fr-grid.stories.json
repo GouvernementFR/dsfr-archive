@@ -1,0 +1,122 @@
+{
+  "title": "component/layout/grid",
+  "component": "FrGrid",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-grid-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "breadth": {
+      "control": "select",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "description": "Définit la largeur des colonnes de la grille.",
+      "table": {
+        "type": {
+          "summary": "integer"
+        }
+      }
+    },
+    "gap": {
+      "control": "select",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "description": "Définit l'espacement entre les colonnes de la grille.",
+      "table": {
+        "type": {
+          "summary": "integer"
+        }
+      }
+    },
+    "axis": {
+      "control": "select",
+      "options": [
+        "inline",
+        "block"
+      ],
+      "description": "Axe de disposition de la cellule (inline ou block).",
+      "table": {
+        "category": "cell",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "rowspan": {
+      "control": "select",
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "description": "Nombre de lignes que la cellule peut occuper.",
+      "table": {
+        "category": "cell",
+        "type": {
+          "summary": "integer"
+        }
+      }
+    },
+    "colspan": {
+      "control": "select",
+      "options": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "description": "Nombre de colonnes que la cellule peut occuper.",
+      "table": {
+        "category": "cell",
+        "type": {
+          "summary": "integer"
+        }
+      }
+    }
+  },
+  "args": {
+    "breadth": 6,
+    "axis": "inline",
+    "rowspan": 2,
+    "colspan": 2
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

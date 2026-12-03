@@ -1,0 +1,87 @@
+{% set align = align|default(null) %}
+{% set axis = axis|default(null) %}
+{% set equisized = equisized|default(false) %}
+{% set size = size|default(null) %}
+{% set margin = margin|default(null) %}
+{% set gap = gap|default(null) %}
+{% set aria_label = ariaLabel|default(null) %}
+{% set aria_labelledby = ariaLabelledby|default(null) %}
+{% set button_type = buttonType|default(null) %}
+{% set button_1_label = button1Label|default(null) %}
+{% set button_1_variant = button1Variant|default(null) %}
+{% set button_1_icon = button1Icon|default(null) %}
+{% set button_1_icon_place = button1IconPlace|default(null) %}
+{% set button_2_label = button2Label|default(null) %}
+{% set button_2_variant = button2Variant|default(null) %}
+{% set button_2_icon = button2Icon|default(null) %}
+{% set button_2_icon_place = button2IconPlace|default(null) %}
+{% set button_3_label = button3Label|default(null) %}
+{% set button_3_variant = button3Variant|default(null) %}
+{% set button_3_icon = button3Icon|default(null) %}
+{% set button_3_icon_place = button3IconPlace|default(null) %}
+
+{% embed 'Dsfr/Component/Action/ButtonGroup/fr-button-group.html.twig'
+  with {
+    align: align,
+    axis: axis,
+    equisized: equisized,
+    gap: gap,
+    margin: margin,
+    ariaLabel: aria_label,
+    button_type: button_type,
+    button_1_icon: button_1_icon,
+    button_1_icon_place: button_1_icon_place,
+    button_1_variant: button_1_variant,
+    button_1_label: button_1_label,
+    button_2_icon: button_2_icon,
+    button_2_icon_place: button_2_icon_place,
+    button_2_variant: button_2_variant,
+    button_2_label: button_2_label,
+    button_3_icon: button_3_icon,
+    button_3_icon_place: button_3_icon_place,
+    button_3_variant: button_3_variant,
+    button_3_label: button_3_label
+  } only
+%}
+  {% block content %}
+    {% embed 'Dsfr/Component/Action/Button/fr-button.html.twig'
+      with {
+        type: button_type,
+        icon: button_1_icon,
+        iconPlace: button_1_icon_place,
+        variant: button_1_variant,
+        button_1_label: button_1_label
+      } only
+    %}
+      {% block content %}
+        {% if button_1_label %}{{ button_1_label|sanitize_html }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+    {% embed 'Dsfr/Component/Action/Button/fr-button.html.twig'
+      with {
+        type: button_type,
+        icon: button_2_icon,
+        iconPlace: button_2_icon_place,
+        variant: button_2_variant,
+        button_2_label: button_2_label
+      } only
+    %}
+      {% block content %}
+        {% if button_2_label %}{{ button_2_label|sanitize_html }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+    {% embed 'Dsfr/Component/Action/Button/fr-button.html.twig'
+      with {
+        type: button_type,
+        icon: button_3_icon,
+        iconPlace: button_3_icon_place,
+        variant: button_3_variant,
+        button_3_label: button_3_label
+      } only
+    %}
+      {% block content %}
+        {% if button_3_label %}{{ button_3_label|sanitize_html }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}

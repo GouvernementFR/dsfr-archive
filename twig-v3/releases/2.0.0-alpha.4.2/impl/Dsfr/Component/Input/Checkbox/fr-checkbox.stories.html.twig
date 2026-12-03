@@ -1,0 +1,43 @@
+{% set id = id %}
+{% set label = label|default(null) %}
+{% set hint = hint|default(null) %}
+{% set name = name|default(null) %}
+{% set value = value|default(null) %}
+{% set checked = checked|default(null) %}
+{% set required = required|default(null) %}
+{% set disabled = disabled|default(null) %}
+{% set indeterminate = indeterminate|default(null) %}
+{% set invalid = invalid|default(null) %}
+{% set feedbacks = feedbacks|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+{% set inner_label = innerLabel|default(null) %}
+{% set inner_feedback = innerFeedback|default(null) %}
+
+{% embed 'Dsfr/Component/Input/Checkbox/fr-checkbox.html.twig'
+  with {
+    id: id,
+    label: label,
+    hint: hint,
+    name: name,
+    value: value,
+    checked: checked,
+    disabled: disabled,
+    required: required,
+    indeterminate: indeterminate,
+    invalid: invalid,
+    feedbacks: feedbacks,
+    inner_html: inner_html,
+    inner_label: inner_label,
+    inner_feedback: inner_feedback
+  } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+  {% block named_slot_label %}
+    {% if inner_label %}{{ inner_label|sanitize_html }}{% endif %}
+  {% endblock %}
+  {% block named_slot_feedback %}
+    {% if inner_feedback %}{{ inner_feedback|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

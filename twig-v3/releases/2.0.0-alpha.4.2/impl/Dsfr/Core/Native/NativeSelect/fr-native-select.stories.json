@@ -1,0 +1,43 @@
+{
+  "title": "core/native/native-select",
+  "component": "FrNativeSelect",
+  "parameters": {
+    "layout": "fullscreen",
+    "server": {
+      "id": "fr-native-select-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "invalid": {
+      "control": "boolean",
+      "description": "Ajoute aria-invalid=\"true\" sur l'input.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "disabled": {
+      "control": "boolean",
+      "description": "Indique si l'input est désactivé.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    }
+  },
+  "args": {
+    "invalid": false,
+    "disabled": false
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

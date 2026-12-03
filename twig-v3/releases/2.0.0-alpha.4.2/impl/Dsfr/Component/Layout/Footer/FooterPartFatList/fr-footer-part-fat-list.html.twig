@@ -1,0 +1,31 @@
+{% set title = title %}
+{% set href = href|default(null) %}
+{% set title_element = titleElement|default(null) %}
+
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<div {{ html_attr({ class: 'fr-footer-part-fat-list' }) }}>
+  {% embed 'Dsfr/Core/Text/Subtitle/fr-subtitle.html.twig'
+    with {
+      classList: ['fr-footer-part-fat-list-title'],
+      element: title_element,
+      href: href,
+      title: title
+    } only
+  %}
+    {% block content %}
+      {% if href %}
+        <a {{ html_attr({ href: href }) }}>{{ title }}</a>
+      {% else %}
+        {{ title }}
+      {% endif %}
+    {% endblock %}
+  {% endembed %}
+  <ul {{ html_attr({ class: 'fr-footer-part-fat-list-links' }) }}>
+    {{ __dsfr_slot_content|raw }}
+  </ul>
+</div>

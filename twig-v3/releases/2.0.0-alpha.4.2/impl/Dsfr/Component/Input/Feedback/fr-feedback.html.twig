@@ -1,0 +1,11 @@
+{% set intent = intent|default('info') %}
+
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<p {{ html_attr({ class: 'fr-feedback', 'data-fr-intent': intent }) }}>
+  {{ __dsfr_slot_content|raw }}
+</p>

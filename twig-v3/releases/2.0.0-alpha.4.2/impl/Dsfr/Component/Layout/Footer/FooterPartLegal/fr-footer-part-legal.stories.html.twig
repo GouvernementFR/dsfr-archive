@@ -1,0 +1,15 @@
+{% set manage_cookie = manageCookie|default(false) %}
+{% set display_parameters = displayParameters|default(false) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Component/Layout/Footer/FooterPartLegal/fr-footer-part-legal.html.twig'
+  with {
+    manageCookie: manage_cookie,
+    displayParameters: display_parameters,
+    inner_html: inner_html
+  } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

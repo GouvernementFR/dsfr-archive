@@ -1,0 +1,19 @@
+{% set axis = axis|default('block') %}
+
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<ul
+  {{
+  html_attr({
+    class: 'fr-card-part-metadata-group',
+    role: 'list',
+    'data-fr-axis': axis
+  })
+  }}
+>
+  {{ __dsfr_slot_content|raw }}
+</ul>

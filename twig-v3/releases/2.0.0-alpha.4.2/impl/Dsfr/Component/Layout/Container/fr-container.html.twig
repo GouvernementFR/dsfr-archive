@@ -1,0 +1,20 @@
+{% set extent = extent|default('full') %}
+{% set flush = flush|default(false) %}
+
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<div
+  {{
+  html_attr({
+    class: 'fr-container',
+    'data-fr-extent': extent and extent != 'full' ? extent : null,
+    'data-fr-flush': flush
+  })
+  }}
+>
+  {{ __dsfr_slot_content|raw }}
+</div>

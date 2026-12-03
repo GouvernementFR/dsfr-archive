@@ -1,0 +1,84 @@
+{
+  "title": "component/action/button/button-dropdown",
+  "component": "FrButtonDropdown",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-button-dropdown-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "innerHtml": {
+      "control": "text",
+      "description": "contenu HTML injecté dans le slot",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "popovertarget": {
+      "control": "text",
+      "description": "Id du menu déroulant.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "variant": {
+      "control": "select",
+      "options": [
+        "outline",
+        "minimal"
+      ],
+      "description": "Variante appliquée au bouton.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "type": {
+      "control": "select",
+      "options": [
+        "button",
+        "submit",
+        "reset"
+      ],
+      "description": "Type de bouton.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "iconPlace": {
+      "control": "select",
+      "options": [
+        "none",
+        "only"
+      ],
+      "description": "Position de l'icône appliquée au bouton.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "innerHtml": "Libellé",
+    "type": "button"
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

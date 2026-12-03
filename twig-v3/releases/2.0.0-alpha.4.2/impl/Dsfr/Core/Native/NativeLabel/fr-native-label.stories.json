@@ -1,0 +1,61 @@
+{
+  "title": "core/native/native-label",
+  "component": "FrNativeLabel",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-native-label-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "innerHtml": {
+      "control": "text",
+      "description": "Contenu html injecté dans le slot",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "input": {
+      "control": "select",
+      "options": [
+        "none",
+        "checkbox",
+        "radio"
+      ],
+      "description": "Type d'input associé au label",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {
+        "innerHtml": "Label natif"
+      }
+    },
+    {
+      "name": "Checkbox",
+      "args": {
+        "input": "checkbox",
+        "innerHtml": "Label<br>natif"
+      }
+    },
+    {
+      "name": "Radio",
+      "args": {
+        "input": "radio",
+        "innerHtml": "Label<br>natif"
+      }
+    }
+  ]
+}

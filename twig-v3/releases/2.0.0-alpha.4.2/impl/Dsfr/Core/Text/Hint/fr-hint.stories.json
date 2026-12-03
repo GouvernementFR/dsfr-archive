@@ -1,0 +1,34 @@
+{
+  "title": "core/text/hint",
+  "component": "FrHint",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-hint-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "innerHtml": {
+      "control": "text",
+      "description": "contenu HTML injecté dans le slot",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "innerHtml": "Lorem ipsum dolor sit amet consectetur"
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

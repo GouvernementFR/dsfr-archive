@@ -1,0 +1,63 @@
+{% set title = title %}
+{% set title_element = titleElement|default('p') %}
+{% set href = href %}
+{% set axis = axis|default('block') %}
+{% set variant = variant|default('outline') %}
+{% set pictogram = pictogram|default(null) %}
+{% set icon = icon|default(null) %}
+
+{% set has_pictogram = pictogram %}
+{% set has_icon = not pictogram and icon %}
+{% set has_asset = has_pictogram or has_icon %}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+{% embed 'Dsfr/Component/Cards/Card/fr-card.html.twig'
+  with {
+    classList: ['fr-card-nav'],
+    axis: axis,
+    variant: variant,
+    title: title,
+    title_element: title_element,
+    href: href,
+    __dsfr_slot_content: __dsfr_slot_content,
+    has_asset: has_asset,
+    has_icon: has_icon,
+    icon: icon,
+    has_pictogram: has_pictogram,
+    pictogram: pictogram
+  } only
+%}
+  {% block content %}
+    {% embed 'Dsfr/Component/Cards/Card/CardPartLead/CardPartLeadInternal/fr-card-part-lead-internal.html.twig'
+      with {
+        title: title,
+        titleElement: title_element,
+        href: href,
+        __dsfr_slot_content: __dsfr_slot_content
+      } only
+    %}
+      {% block content %}
+        {{ __dsfr_slot_content|raw }}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+  {% block named_header %}
+    {% if has_asset %}
+      {% if has_icon %}
+        {% include 'Dsfr/Component/Cards/Card/CardPartHeader/CardPartHeaderIcon/fr-card-part-header-icon.html.twig' with {
+          icon: icon
+        } only %}
+      {% else %}
+        {% if has_pictogram %}
+          {% include 'Dsfr/Component/Cards/Card/CardPartHeader/CardPartHeaderPictogram/fr-card-part-header-pictogram.html.twig' with {
+            pictogram: pictogram
+          } only %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+  {% endblock %}
+{% endembed %}

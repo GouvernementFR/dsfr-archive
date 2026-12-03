@@ -1,0 +1,89 @@
+{
+  "title": "component/layout/container",
+  "component": "FrContainer",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-container-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "extent": {
+      "control": "select",
+      "options": [
+        "full",
+        "narrow",
+        "compact",
+        "regular",
+        "wide",
+        "expanded"
+      ],
+      "description": "Définit l’étendue du container.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "flush": {
+      "control": "boolean",
+      "description": "Définit si le contenu du container s’étend jusqu’à ses bords, sans espacement intérieur. Si true, le container prend toute la largeur disponible.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    }
+  },
+  "args": {
+    "extent": "full",
+    "flush": false
+  },
+  "stories": [
+    {
+      "name": "Full",
+      "args": {
+        "extent": "full"
+      }
+    },
+    {
+      "name": "Narrow",
+      "args": {
+        "extent": "narrow"
+      }
+    },
+    {
+      "name": "Compact",
+      "args": {
+        "extent": "compact"
+      }
+    },
+    {
+      "name": "Regular",
+      "args": {
+        "extent": "regular"
+      }
+    },
+    {
+      "name": "Wide",
+      "args": {
+        "extent": "wide"
+      }
+    },
+    {
+      "name": "Expanded",
+      "args": {
+        "extent": "expanded"
+      }
+    },
+    {
+      "name": "Flush",
+      "args": {
+        "flush": true
+      }
+    }
+  ]
+}
