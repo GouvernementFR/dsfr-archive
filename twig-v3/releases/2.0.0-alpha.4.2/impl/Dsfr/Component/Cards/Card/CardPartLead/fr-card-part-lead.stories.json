@@ -1,0 +1,62 @@
+{
+  "title": "component/cards/card/card-part-lead",
+  "component": "FrCardPartLead",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-card-part-lead-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "title": {
+      "control": "text",
+      "description": "Titre de la carte.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "titleElement": {
+      "control": "select",
+      "options": [
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "p"
+      ],
+      "description": "Élément HTML utilisé pour le titre de la carte.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "innerDescription": {
+      "control": "text",
+      "description": "contenu HTML injecté dans le slot",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "title": "Exemple de titre",
+    "titleElement": "p",
+    "innerDescription": "Description"
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

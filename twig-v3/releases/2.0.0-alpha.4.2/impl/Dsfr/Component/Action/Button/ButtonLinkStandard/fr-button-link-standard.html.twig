@@ -1,0 +1,70 @@
+{% set href = href|default(null) %}
+{% set disabled = disabled|default(false) %}
+{% set icon = icon|default(null) %}
+{% set icon_place = iconPlace|default('none') %}
+{% set margin = margin|default(null) %}
+{% set variant = variant|default(null) %}
+{% set intent = intent|default(null) %}
+
+{% set has_icon = icon and icon_place != 'none' %}
+{% set has_icon_start = has_icon
+  and (icon_place == 'start' or icon_place == 'only')
+%}
+{% set has_icon_end = has_icon and icon_place == 'end' %}
+{% set has_icon_only = has_icon and icon_place == 'only' %}
+{% set resolved_disabled = not href or disabled %}
+{% macro resolved_href_macro(resolved_disabled, href) %}
+  {% if not resolved_disabled %}
+    {{ href }}
+  {% endif %}
+{% endmacro %}
+{% from 'Dsfr/Component/Action/Button/ButtonLinkStandard/fr-button-link-standard.html.twig' import
+  resolved_href_macro
+%}
+{% set macro_output = resolved_href_macro(resolved_disabled, href)|trim %}
+{% set resolved_href = (macro_output ~ '')|default(null) %}
+{% set span_class =
+  [has_icon_only is defined and has_icon_only ? 'fr-sr-only' : '']|filter(
+    c => c is not empty
+  )
+%}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<a
+  {{
+  html_attr({
+    class: 'fr-button',
+    'aria-disabled': resolved_disabled ? 'true' : null,
+    href: resolved_href,
+    role: resolved_disabled ? 'link' : null,
+    'data-fr-variant': variant,
+    'data-fr-intent': intent,
+    'data-fr-margin': margin,
+    'data-fr-icon-place': icon_place != 'none' ? icon_place : null
+  })
+  }}
+>
+  {% if has_icon_start %}
+    {% include 'Dsfr/Core/Artwork/Icon/fr-icon.html.twig' with {
+      icon: icon
+    } only %}
+  {% endif %}
+
+  {% if has_icon %}
+    <span {{ html_attr({ class: span_class }) }}>
+      {{ __dsfr_slot_content|raw }}
+    </span>
+  {% else %}
+    {{ __dsfr_slot_content|raw }}
+  {% endif %}
+
+  {% if has_icon_end %}
+    {% include 'Dsfr/Core/Artwork/Icon/fr-icon.html.twig' with {
+      icon: icon
+    } only %}
+  {% endif %}
+</a>

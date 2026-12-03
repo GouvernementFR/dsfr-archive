@@ -1,0 +1,34 @@
+{% set title = title %}
+{% set title_element = titleElement|default(null) %}
+
+{% set HEADING_TAG_NAMES = {
+  h2: 'h2',
+  h3: 'h3',
+  h4: 'h4',
+  h5: 'h5',
+  h6: 'h6',
+  p: 'p'
+} %}
+{% set has_description = block('content')|trim is not empty %}
+{% set heading_tag = HEADING_TAG_NAMES[title_element]|default('p') %}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<div {{ html_attr({ class: 'fr-card-part-lead' }) }}>
+  {% set opening_heading_tag = '<' ~ heading_tag %}
+  {% set ending_heading_tag = '</' ~ heading_tag ~ '>' %}
+  {{ opening_heading_tag|raw }}
+  {{ html_attr({ class: 'fr-card-title' }) }}
+  >
+  {{ title }}
+  {{ ending_heading_tag|raw }}
+
+  {% if has_description %}
+    <div {{ html_attr({ class: 'fr-card-description' }) }}>
+      {{ __dsfr_slot_content|raw }}
+    </div>
+  {% endif %}
+</div>

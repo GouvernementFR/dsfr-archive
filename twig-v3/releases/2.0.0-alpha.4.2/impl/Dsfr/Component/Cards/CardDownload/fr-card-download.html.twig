@@ -1,0 +1,54 @@
+{% set id = id %}
+{% set href = href|default(null) %}
+{% set title = title %}
+{% set download = download|default(null) %}
+{% set extension = extension %}
+{% set file_size = fileSize %}
+{% set lang = lang|default(null) %}
+{% set lang_code = langCode|default(null) %}
+{% set has_icon = hasIcon|default(false) %}
+{% set variant = variant|default(null) %}
+
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+{% embed 'Dsfr/Component/Cards/Card/fr-card.html.twig'
+  with {
+    classList: ['fr-card-download'],
+    variant: variant,
+    id: id,
+    title: title,
+    download: download,
+    extension: extension,
+    file_size: file_size,
+    lang: lang,
+    lang_code: lang_code,
+    href: href,
+    has_icon: has_icon,
+    __dsfr_slot_content: __dsfr_slot_content
+  } only
+%}
+  {% block content %}
+    {% embed 'Dsfr/Component/Action/Download/fr-download.html.twig'
+      with {
+        id: id,
+        title: title,
+        download: download,
+        extension: extension,
+        fileSize: file_size,
+        lang: lang,
+        langCode: lang_code,
+        href: href,
+        hasIcon: has_icon,
+        __dsfr_slot_content: __dsfr_slot_content
+      } only
+    %}
+      {% block content %}
+        {{ __dsfr_slot_content|raw }}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}

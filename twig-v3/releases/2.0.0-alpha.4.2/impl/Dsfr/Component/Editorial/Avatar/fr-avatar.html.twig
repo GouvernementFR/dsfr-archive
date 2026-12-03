@@ -1,0 +1,23 @@
+{% set src = src %}
+{% set title = title %}
+{% set description = description|default(null) %}
+
+{% set has_avatar = src %}
+{% set has_description = description %}
+
+<div {{ html_attr({ class: 'fr-avatar' }) }}>
+  {% if has_avatar %}
+    <img {{ html_attr({ src: src, alt: '' }) }} />
+  {% endif %}
+  <div {{ html_attr({ class: 'fr-avatar-content' }) }}>
+    <p {{ html_attr({ class: 'fr-avatar-title' }) }}>
+      {{ title }}
+    </p>
+
+    {% if has_description %}
+      <p {{ html_attr({ class: 'fr-avatar-description' }) }}>
+        {{ description }}
+      </p>
+    {% endif %}
+  </div>
+</div>

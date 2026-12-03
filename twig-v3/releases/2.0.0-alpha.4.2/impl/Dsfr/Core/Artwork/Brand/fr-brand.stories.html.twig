@@ -1,0 +1,9 @@
+{% set issuer = issuer|default(null) %}
+{% set issuer_label = issuerLabel|default(null) %}
+{% set compact = compact|default(false) %}
+
+{% include 'Dsfr/Core/Artwork/Brand/fr-brand.html.twig' with {
+  issuer: issuer,
+  issuerLabel: issuer_label,
+  compact: compact
+} only %}

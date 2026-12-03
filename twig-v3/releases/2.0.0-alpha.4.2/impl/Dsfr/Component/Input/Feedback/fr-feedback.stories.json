@@ -1,0 +1,57 @@
+{
+  "title": "component/input/feedback",
+  "component": "FrFeedback",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-feedback-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "intent": {
+      "control": "select",
+      "options": [
+        "critical",
+        "caution",
+        "positive",
+        "info",
+        "highlight"
+      ],
+      "description": "Intention donnée au composant",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "innerHtml": {
+      "control": "text",
+      "description": "contenu HTML injecté dans le slot",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "intent": "info",
+    "innerHtml": "Message d'information"
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    },
+    {
+      "name": "MultiLine",
+      "args": {
+        "innerHtml": "<strong>Lorem ipsum dolor sit amet</strong>, consectetur adipiscing elit. Nullam congue laoreet nibh ac finibus. Etiam non nisl quis mauris efficitur euismod. Duis bibendum dui vitae mattis pulvinar. Mauris convallis magna massa, eleifend gravida est venenatis sit amet. Pellentesque aliquet rutrum scelerisque. Aenean facilisis risus vitae mauris dignissim, at vestibulum tortor accumsan."
+      }
+    }
+  ]
+}

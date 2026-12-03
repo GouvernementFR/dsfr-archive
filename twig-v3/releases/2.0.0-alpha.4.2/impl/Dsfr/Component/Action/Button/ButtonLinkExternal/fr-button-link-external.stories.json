@@ -1,0 +1,131 @@
+{
+  "title": "component/action/button/button-link-external",
+  "component": "FrButtonLinkExternal",
+  "parameters": {
+    "layout": "fullscreen",
+    "server": {
+      "id": "fr-button-link-external-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "href": {
+      "control": "text",
+      "description": "URL du lien externe.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "rel": {
+      "control": "text",
+      "description": "Relation avec la ressource liée.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "disabled": {
+      "control": "boolean",
+      "description": "Indique si le lien externe est désactivé.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "innerHtml": {
+      "control": "text",
+      "description": "Contenu HTML injecté dans le slot.",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "margin": {
+      "control": "text",
+      "description": "Marge autour du lien.",
+      "table": {
+        "category": "space",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "variant": {
+      "control": "select",
+      "options": [
+        "solid",
+        "outline",
+        "minimal"
+      ],
+      "description": "Variante du lien.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "intent": {
+      "control": "select",
+      "options": [
+        "critical"
+      ],
+      "description": "Intention du lien.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "href": "https://www.example.com",
+    "disabled": false,
+    "innerHtml": "Lien externe"
+  },
+  "stories": [
+    {
+      "name": "ButtonPrimary",
+      "args": {
+        "variant": "solid"
+      }
+    },
+    {
+      "name": "ButtonSecondary",
+      "args": {
+        "variant": "outline"
+      }
+    },
+    {
+      "name": "ButtonTertiary",
+      "args": {
+        "variant": "minimal"
+      }
+    },
+    {
+      "name": "ButtonDestructive",
+      "args": {
+        "intent": "critical"
+      }
+    },
+    {
+      "name": "CustomRel",
+      "args": {
+        "rel": "nofollow"
+      }
+    },
+    {
+      "name": "Disabled",
+      "args": {
+        "disabled": true
+      }
+    }
+  ]
+}

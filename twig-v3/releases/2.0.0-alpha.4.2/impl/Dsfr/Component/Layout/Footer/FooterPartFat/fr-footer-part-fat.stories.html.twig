@@ -1,0 +1,10 @@
+{% set inner_html = innerHtml|default(null) %}
+{% set children = children|default(null) %}
+
+{% embed 'Dsfr/Component/Layout/Footer/FooterPartFat/fr-footer-part-fat.html.twig'
+  with { inner_html: inner_html } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

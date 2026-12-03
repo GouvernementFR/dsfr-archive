@@ -1,0 +1,21 @@
+{% set home_label = homeLabel|default(null) %}
+{% set home_href = homeHref|default('/') %}
+{% set is_home = isHome|default(false) %}
+{% set current_label = currentLabel|default(null) %}
+{% set segments = segments|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Component/Navigation/Breadcrumb/fr-breadcrumb.html.twig'
+  with {
+    homeHref: home_href,
+    homeLabel: home_label,
+    isHome: is_home,
+    currentLabel: current_label,
+    segments: segments,
+    inner_html: inner_html
+  } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

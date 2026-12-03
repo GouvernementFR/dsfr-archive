@@ -1,0 +1,17 @@
+{% set element = element|default(null) %}
+{% set hint = hint|default(null) %}
+{% set level = level|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Core/Text/Legend/fr-legend.html.twig'
+  with {
+    hint: hint,
+    element: element,
+    attrs: { level: level }|filter((value, name) => value is not null),
+    inner_html: inner_html
+  } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

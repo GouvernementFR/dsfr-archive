@@ -1,0 +1,15 @@
+{% set title = title %}
+{% set title_element = titleElement|default(null) %}
+{% set inner_description = innerDescription|default(null) %}
+
+{% embed 'Dsfr/Component/Cards/Card/CardPartLead/fr-card-part-lead.html.twig'
+  with {
+    title: title,
+    titleElement: title_element,
+    inner_description: inner_description
+  } only
+%}
+  {% block content %}
+    {% if inner_description %}{{ inner_description|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

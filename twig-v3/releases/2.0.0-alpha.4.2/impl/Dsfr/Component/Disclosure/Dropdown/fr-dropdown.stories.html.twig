@@ -1,0 +1,38 @@
+{% set id = id %}
+{% set label = label %}
+{% set variant = variant|default(null) %}
+{% set icon_place = iconPlace|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+{% set right = right|default(null) %}
+
+{% if right %}
+  <div style="margin-left: auto; width: fit-content;">
+    {% embed 'Dsfr/Component/Disclosure/Dropdown/fr-dropdown.html.twig'
+      with {
+        id: id,
+        label: label,
+        variant: variant,
+        iconPlace: icon_place,
+        inner_html: inner_html
+      } only
+    %}
+      {% block content %}
+        {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+  </div>
+{% else %}
+  {% embed 'Dsfr/Component/Disclosure/Dropdown/fr-dropdown.html.twig'
+    with {
+      id: id,
+      label: label,
+      variant: variant,
+      iconPlace: icon_place,
+      inner_html: inner_html
+    } only
+  %}
+    {% block content %}
+      {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+    {% endblock %}
+  {% endembed %}
+{% endif %}

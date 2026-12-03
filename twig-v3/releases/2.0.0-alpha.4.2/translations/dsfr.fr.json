@@ -1,0 +1,110 @@
+{
+  "global": {
+    "action": {
+      "close": "Fermer"
+    },
+    "text": {
+      "ia": "Média généré par une IA et vérifié par un agent"
+    }
+  },
+  "modal": {
+    "action": {
+      "close": "Fermer la fenêtre modale"
+    }
+  },
+  "transcription": {
+    "action": {
+      "show": "Afficher la transcription"
+    }
+  },
+  "menu": {
+    "action": {
+      "open": "Menu"
+    },
+    "aria": {
+      "dialog": "Menu",
+      "nav": "Menu principal"
+    }
+  },
+  "skip-link": {
+    "aria": {
+      "access": "Accès rapide"
+    }
+  },
+  "pagination": {
+    "aria": {
+      "navigation": "Pagination",
+      "previous": "Page précédente",
+      "next": "Page suivante"
+    }
+  },
+  "link-external": {
+    "text": {
+      "new-window": " - Nouvelle fenêtre"
+    }
+  },
+  "download": {
+    "text": {
+      "extension": "Format :",
+      "size": "Taille :",
+      "lang": "Langue :"
+    }
+  },
+  "breadcrumb": {
+    "aria": {
+      "nav": "Vous êtes ici :"
+    },
+    "text": {
+      "home": "Accueil"
+    }
+  },
+  "brand": {
+    "text": {
+      "default": "République\nFrançaise",
+      "prime-minister": "Premier\nMinistre",
+      "prime-minister-female": "Première\nMinistre",
+      "government": "Gouvernement",
+      "ministry": "Ministère",
+      "secretariat": "Secrétariat d'État",
+      "prefect": "Préfet",
+      "prefect-female": "Préfète",
+      "embassy": "Ambassade",
+      "consulate": "Consulat",
+      "academy": "Académie"
+    }
+  },
+  "identity": {
+    "aria": {
+      "link": "Accueil"
+    }
+  },
+  "page": {
+    "aria": {
+      "menu": "Menu"
+    }
+  },
+  "appearance": {
+    "action": {
+      "settings": "Paramètres d’affichage"
+    },
+    "title": "Paramètres d’affichage",
+    "description": "Choisissez parmi ces paramètres pour personnaliser l’apparence du site.",
+    "theme": "Thème",
+    "system": "Système",
+    "system-hint": "Utilise les paramètres système",
+    "light": "Thème clair",
+    "dark": "Thème sombre"
+  },
+  "footer": {
+    "partners": {
+      "title": "Nos partenaires"
+    },
+    "bottom": {
+      "license-start": "Sauf mention explicite de propriété intellectuelle détenue par des tiers, les contenus de ce site sont proposés sous ",
+      "license-end": ".",
+      "license-label": "licence etalab-2.0",
+      "cookies": "Gestion des cookies",
+      "display": "Paramètres d’affichage"
+    }
+  }
+}

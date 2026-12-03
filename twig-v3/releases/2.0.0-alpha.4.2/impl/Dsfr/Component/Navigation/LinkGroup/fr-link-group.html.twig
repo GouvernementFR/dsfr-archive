@@ -1,0 +1,47 @@
+{% set axis = axis|default(null) %}
+{% set gap = gap|default(null) %}
+{% set icon_place = iconPlace|default('none') %}
+{% set is_list = isList|default(false) %}
+{% set margin = margin|default(null) %}
+
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+{% set slots_link = dsfr_slot_list(__dsfr_slot_content) %}
+
+{% if is_list and (slots_link|length) > 2 %}
+  <ul
+    {{
+    html_attr({
+      class: 'fr-link-group',
+      role: 'list',
+      'data-fr-axis': axis,
+      'data-fr-gap': gap,
+      'data-fr-icon-place': icon_place != 'none' ? icon_place : null,
+      'data-fr-margin': margin
+    })
+    }}
+  >
+    {% for slot_link in slots_link %}
+      <li>{{ slot_link|raw }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div
+    {{
+    html_attr({
+      class: 'fr-link-group',
+      'data-fr-axis': axis,
+      'data-fr-gap': gap,
+      'data-fr-icon-place': icon_place != 'none' ? icon_place : null,
+      'data-fr-margin': margin
+    })
+    }}
+  >
+    {% for slot_link in slots_link %}
+      {{ slot_link|raw }}
+    {% endfor %}
+  </div>
+{% endif %}

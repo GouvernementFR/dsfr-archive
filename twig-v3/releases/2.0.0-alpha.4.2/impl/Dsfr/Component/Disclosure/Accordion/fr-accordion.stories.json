@@ -1,0 +1,166 @@
+{
+  "title": "component/disclosure/accordion",
+  "component": "FrAccordion",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-accordion-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "level": {
+      "control": "select",
+      "options": [
+        1,
+        2,
+        3
+      ],
+      "description": "Le niveau du titre (de 1 à 3).",
+      "table": {
+        "type": {
+          "summary": "integer"
+        }
+      }
+    },
+    "titleElement": {
+      "control": "select",
+      "options": [
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6"
+      ],
+      "description": "Balise HTML du titre des items",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "title1": {
+      "control": "text",
+      "description": "Texte du bouton de l'item 1",
+      "table": {
+        "category": "content-1",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "open1": {
+      "control": "boolean",
+      "description": "État de l'accordéon 1 (ouvert/fermé)",
+      "table": {
+        "category": "content-1",
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "content1": {
+      "control": "text",
+      "description": "contenu HTML injecté dans le slot de l'item 1",
+      "table": {
+        "category": "content-1",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "title2": {
+      "control": "text",
+      "description": "Texte du bouton de l'item 2",
+      "table": {
+        "category": "content-2",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "open2": {
+      "control": "boolean",
+      "description": "État de l'accordéon 2 (ouvert/fermé)",
+      "table": {
+        "category": "content-2",
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "content2": {
+      "control": "text",
+      "description": "contenu HTML injecté dans le slot de l'item 2",
+      "table": {
+        "category": "content-2",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "title3": {
+      "control": "text",
+      "description": "Texte du bouton de l'item 3",
+      "table": {
+        "category": "content-3",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "open3": {
+      "control": "boolean",
+      "description": "État de l'accordéon 3 (ouvert/fermé)",
+      "table": {
+        "category": "content-3",
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "content3": {
+      "control": "text",
+      "description": "contenu HTML injecté dans le slot de l'item 3",
+      "table": {
+        "category": "content-3",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "margin": {
+      "control": "text",
+      "description": "Marge autour de l'accordéon.",
+      "table": {
+        "category": "space",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "level": 1,
+    "title1": "Titre de l’item 1",
+    "open1": false,
+    "content1": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nonne mernini licere mihi ista probare, quae sunt a te dicta? Refert tamen, quo modo.",
+    "title2": "Titre de l’item 2",
+    "open2": false,
+    "content2": "Quid de Platone aut de Democrito loquar? Quodsi ipsam honestatem undique pertectam atque absolutam. Quid adiuvas?",
+    "title3": "Titre de l’item 3",
+    "open3": false,
+    "content3": "Atqui reperies, inquit, in hoc quidem pertinacem; Quid enim de amicitia statueris utilitatis causa expetenda vides."
+  },
+  "stories": [
+    {
+      "name": "Default",
+      "args": {
+        "level": 3,
+        "titleElement": "h2"
+      }
+    }
+  ]
+}

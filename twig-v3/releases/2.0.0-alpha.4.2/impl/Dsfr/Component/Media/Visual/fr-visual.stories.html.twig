@@ -1,0 +1,25 @@
+{% set src = src %}
+{% set alt = alt|default(null) %}
+{% set is_ai = isAi|default(false) %}
+{% set aspect_ratio = aspectRatio|default(null) %}
+{% set transcription_id = transcriptionId|default(null) %}
+{% set has_transcription = hasTranscription|default(false) %}
+{% set margin = margin|default(null) %}
+{% set text = text|default(null) %}
+
+{% embed 'Dsfr/Component/Media/Visual/fr-visual.html.twig'
+  with {
+    src: src,
+    alt: alt,
+    isAi: is_ai,
+    aspectRatio: aspect_ratio,
+    transcriptionId: transcription_id,
+    hasTranscription: has_transcription,
+    margin: margin,
+    text: text
+  } only
+%}
+  {% block content %}
+    {% if text %}{{ text|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

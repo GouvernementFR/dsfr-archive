@@ -1,0 +1,21 @@
+{% set title = title %}
+{% set title_element = titleElement|default(null) %}
+{% set href = href|default(null) %}
+{% set disabled = disabled|default(false) %}
+{% set rel = rel|default(null) %}
+{% set inner_description = innerDescription|default(null) %}
+
+{% embed 'Dsfr/Component/Cards/Card/CardPartLead/CardPartLeadExternal/fr-card-part-lead-external.html.twig'
+  with {
+    href: href,
+    rel: rel,
+    disabled: disabled,
+    title: title,
+    titleElement: title_element,
+    inner_description: inner_description
+  } only
+%}
+  {% block content %}
+    {% if inner_description %}{{ inner_description|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

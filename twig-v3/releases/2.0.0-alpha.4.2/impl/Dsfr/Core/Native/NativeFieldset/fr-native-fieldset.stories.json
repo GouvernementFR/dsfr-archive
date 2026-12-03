@@ -1,0 +1,20 @@
+{
+  "title": "core/native/native-fieldset",
+  "component": "FrNativeFieldset",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-native-fieldset-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {},
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

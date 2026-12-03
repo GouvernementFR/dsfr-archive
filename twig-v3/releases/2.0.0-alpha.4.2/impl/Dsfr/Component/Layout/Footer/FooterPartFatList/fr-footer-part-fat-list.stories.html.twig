@@ -1,0 +1,17 @@
+{% set title = title %}
+{% set href = href|default(null) %}
+{% set title_element = titleElement|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Component/Layout/Footer/FooterPartFatList/fr-footer-part-fat-list.html.twig'
+  with {
+    title: title,
+    href: href,
+    titleElement: title_element,
+    inner_html: inner_html
+  } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

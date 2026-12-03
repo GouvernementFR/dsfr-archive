@@ -1,0 +1,23 @@
+{% set href = href|default(null) %}
+{% set disabled = disabled|default(false) %}
+{% set rel = rel|default(null) %}
+{% set margin = margin|default(null) %}
+{% set variant = variant|default(null) %}
+{% set intent = intent|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Component/Action/Button/ButtonLinkExternal/fr-button-link-external.html.twig'
+  with {
+    href: href,
+    disabled: disabled,
+    margin: margin,
+    rel: rel,
+    variant: variant,
+    intent: intent,
+    inner_html: inner_html
+  } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

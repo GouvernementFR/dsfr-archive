@@ -1,0 +1,86 @@
+{% set element = element|default(null) %}
+
+{% if element == 'ol' %}
+  <ol>
+    <li>Élément 1</li>
+    <li>
+      Élément 2<ol>
+        <li>Élément 2.1</li>
+        <li>
+          Élément 2.2<ol>
+            <li>Élément 2.2.1</li>
+            <li>Élément 2.2.2</li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+    <li>
+      Élément 3<ol>
+        <li>Élément 3.1</li>
+        <li>Élément 3.2</li>
+      </ol>
+    </li>
+  </ol>
+{% elseif element == 'ul' %}
+  <ul>
+    <li>Élément 1</li>
+    <li>
+      Élément 2<ul>
+        <li>Élément 2.1</li>
+        <li>
+          Élément 2.2<ul>
+            <li>Élément 2.2.1</li>
+            <li>Élément 2.2.2</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>
+      Élément 3<ul>
+        <li>Élément 3.1</li>
+        <li>Élément 3.2</li>
+      </ul>
+    </li>
+  </ul>
+{% elseif element == 'dl' %}
+  <dl>
+    <dt>
+      Terme 1
+    </dt>
+    <dd>Définition 1</dd>
+    <dt>
+      Terme 2
+    </dt>
+    <dd>
+      <dl>
+        <dt>
+          Terme 2.1
+        </dt>
+        <dd>Définition 2.2</dd>
+        <dt>
+          Terme 2.2
+        </dt>
+        <dd>Définition 2.2</dd>
+        <dt>
+          Terme 2.3
+        </dt>
+        <dd>Définition 2.3</dd>
+      </dl>
+    </dd>
+    <dt>
+      Terme 3
+    </dt>
+    <dd>
+      <dl>
+        <dt>
+          Terme 3.1
+        </dt>
+        <dd>Définition 3.1</dd>
+        <dt>
+          Terme 3.2
+        </dt>
+        <dd>Définition 3.2</dd>
+      </dl>
+    </dd>
+  </dl>
+{% endif %}

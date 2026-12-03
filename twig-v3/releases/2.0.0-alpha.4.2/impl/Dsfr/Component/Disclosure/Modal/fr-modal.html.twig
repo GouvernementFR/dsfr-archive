@@ -1,0 +1,50 @@
+{% set id = id %}
+{% set title = title %}
+{% set placement = placement|default('default') %}
+{% set class_list = classList|default(null) %}
+{% set attrs = attrs|default(null) %}
+
+{% set title_id = id ~ '-title' %}
+{% set modal_class =
+  ['fr-modal']|merge(class_list|default([]))|filter(c => c is not empty)
+%}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<dialog
+  {{
+  html_attr(
+    html_forward_attrs(attrs),
+    {
+      class: modal_class,
+      id: id,
+      closedby: 'any',
+      'data-fr-placement': placement,
+      'aria-labelledby': title_id
+    }
+  )
+  }}
+>
+  <div {{ html_attr({ class: 'fr-modal-header' }) }}>
+    <h2 {{ html_attr({ class: 'fr-modal-title', id: title_id }) }}>
+      {{ title }}
+    </h2>
+    {% include 'Dsfr/Component/Action/Button/ButtonClose/fr-button-close.html.twig' with {
+      type: 'button',
+      iconPlace: 'only',
+      commandFor: id,
+      command: 'request-close',
+      attrs: { 'data-fr-size': 'medium' }|filter(
+        (value, name) => value is not null
+      )
+    } only %}
+  </div>
+  <div {{ html_attr({ class: 'fr-modal-body' }) }}>
+    <div {{ html_attr({ class: 'fr-modal-content' }) }}>
+      {{ __dsfr_slot_content|raw }}
+    </div>
+  </div>
+</dialog>

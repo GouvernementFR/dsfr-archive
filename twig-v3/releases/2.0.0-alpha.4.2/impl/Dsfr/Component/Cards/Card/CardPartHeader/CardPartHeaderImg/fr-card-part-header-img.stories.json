@@ -1,0 +1,33 @@
+{
+  "title": "component/cards/card/card-part-header/card-part-header-img",
+  "component": "FrCardPartHeaderImg",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-card-part-header-img-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "imgSrc": {
+      "control": "text",
+      "description": "URL de l'image affichée dans la carte.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "imgSrc": "assets/img-placeholder.png"
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

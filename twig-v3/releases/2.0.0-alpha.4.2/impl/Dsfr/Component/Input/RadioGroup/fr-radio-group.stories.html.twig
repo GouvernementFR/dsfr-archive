@@ -1,0 +1,54 @@
+{% set id = id %}
+{% set axis = axis|default('inline') %}
+{% set label = label|default(null) %}
+{% set hint = hint|default(null) %}
+{% set feedbacks = feedbacks|default(null) %}
+{% set name = name|default(null) %}
+{% set inner_label = innerLabel|default(null) %}
+{% set inner_feedback = innerFeedback|default(null) %}
+{% set radio_1_id = radio1Id|default(null) %}
+{% set radio_1_label = radio1Label|default(null) %}
+{% set radio_1_value = radio1Value|default(null) %}
+{% set radio_2_id = radio2Id|default(null) %}
+{% set radio_2_label = radio2Label|default(null) %}
+{% set radio_2_value = radio2Value|default(null) %}
+
+{% embed 'Dsfr/Component/Input/RadioGroup/fr-radio-group.html.twig'
+  with {
+    id: id,
+    axis: axis,
+    label: label,
+    hint: hint,
+    feedbacks: feedbacks,
+    radio_1_id: radio_1_id,
+    radio_1_label: radio_1_label,
+    name: name,
+    radio_1_value: radio_1_value,
+    radio_2_id: radio_2_id,
+    radio_2_label: radio_2_label,
+    radio_2_value: radio_2_value,
+    inner_label: inner_label,
+    inner_feedback: inner_feedback
+  } only
+%}
+  {% block content %}
+    {% include 'Dsfr/Component/Input/Radio/fr-radio.html.twig' with {
+      id: radio_1_id,
+      label: radio_1_label,
+      name: name,
+      value: radio_1_value
+    } only %}
+    {% include 'Dsfr/Component/Input/Radio/fr-radio.html.twig' with {
+      id: radio_2_id,
+      label: radio_2_label,
+      name: name,
+      value: radio_2_value
+    } only %}
+  {% endblock %}
+  {% block named_slot_label %}
+    {% if inner_label %}{{ inner_label|sanitize_html }}{% endif %}
+  {% endblock %}
+  {% block named_slot_feedback %}
+    {% if inner_feedback %}{{ inner_feedback|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

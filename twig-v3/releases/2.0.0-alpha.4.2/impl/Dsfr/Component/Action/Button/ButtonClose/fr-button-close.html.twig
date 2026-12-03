@@ -1,0 +1,46 @@
+{% set disabled = disabled|default(false) %}
+{% set type = type|default('button') %}
+{% set command = command|default(null) %}
+{% set command_for = commandFor|default(null) %}
+{% set icon_place = iconPlace|default('start') %}
+{% set margin = margin|default(null) %}
+{% set text_key = textKey|default(null) %}
+{% set attrs = attrs|default(null) %}
+
+{% macro close_label_key_macro(text_key) %}
+  {% if text_key %}
+    {{ text_key ~ '.action.close' }}
+  {% else %}
+    global.action.close
+  {% endif %}
+{% endmacro %}
+{% from 'Dsfr/Component/Action/Button/ButtonClose/fr-button-close.html.twig' import
+  close_label_key_macro
+%}
+{% set macro_output = close_label_key_macro(text_key)|trim %}
+{% set close_label_key = (macro_output ~ '')|default(null) %}
+{% set close_label = close_label_key|trans({}, 'dsfr') %}
+
+<button
+  {{
+  html_attr(
+    html_forward_attrs(attrs),
+    {
+      class: 'fr-button-close',
+      disabled: disabled,
+      type: type,
+      command: command,
+      commandfor: command_for,
+      title: close_label,
+      'data-fr-icon-place': icon_place != 'none' ? icon_place : null,
+      'data-fr-margin': margin
+    }
+  )
+  }}
+>
+  {% if icon_place == 'only' %}
+    <span {{ html_attr({ class: 'fr-sr-only' }) }}>{{ close_label }}</span>
+  {% else %}
+    {{ close_label }}
+  {% endif %}
+</button>

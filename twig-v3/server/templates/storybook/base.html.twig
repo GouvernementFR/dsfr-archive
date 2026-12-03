@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr" data-fr-scheme="{{ theme | default('light') }}" data-fr-scheme-mode="{{ theme | default('light') }}">
+  <head>
+    <title>{% block title %}DSFR Twig Storybook{% endblock %}</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="format-detection" content="telephone=no">
+
+    {% block stylesheets -%}
+        <!-- Lien vers les feuilles de styles DSFR -->
+    {%- endblock %}
+  </head>
+  <body>
+    {% block body -%}
+        <div class="preview-wrapper">
+            <div class="preview">{% block component %}{% endblock %}</div>
+        </div>
+    {%- endblock %}
+
+    {% block javascripts -%}
+        <!-- Script en version es6 module et nomodule pour les navigateurs ne le supportant pas -->
+    {%- endblock %}
+  </body>
+</html>

@@ -1,0 +1,71 @@
+{% set title_text = 'appearance.title'|trans({}, 'dsfr') %}
+{% set description_text = 'appearance.description'|trans({}, 'dsfr') %}
+{% set theme_text = 'appearance.theme'|trans({}, 'dsfr') %}
+{% set system_text = 'appearance.system'|trans({}, 'dsfr') %}
+{% set system_hint_text = 'appearance.system-hint'|trans({}, 'dsfr') %}
+{% set light_text = 'appearance.light'|trans({}, 'dsfr') %}
+{% set dark_text = 'appearance.dark'|trans({}, 'dsfr') %}
+
+{% embed 'Dsfr/Component/Disclosure/Modal/fr-modal.html.twig'
+  with {
+    classList: ['fr-appearance'],
+    id: 'appearance-modal',
+    title: title_text,
+    description_text: description_text,
+    system_text: system_text,
+    system_hint_text: system_hint_text,
+    light_text: light_text,
+    dark_text: dark_text,
+    theme_text: theme_text
+  } only
+%}
+  {% block content %}
+    <div
+      {{
+      html_attr({ class: 'fr-appearance-content', 'data-fr-size': 'medium' })
+      }}
+    >
+      {% embed 'Dsfr/Core/Text/Paragraph/fr-paragraph.html.twig'
+        with { description_text: description_text } only
+      %}
+        {% block content %}
+          {{ description_text }}
+        {% endblock %}
+      {% endembed %}
+      {% embed 'Dsfr/Component/Input/RadioGroup/fr-radio-group.html.twig'
+        with {
+          id: 'appearance-theme',
+          label: theme_text,
+          axis: 'block',
+          system_text: system_text,
+          system_hint_text: system_hint_text,
+          light_text: light_text,
+          dark_text: dark_text
+        } only
+      %}
+        {% block content %}
+          {% include 'Dsfr/Component/Input/Radio/fr-radio.html.twig' with {
+            id: 'appearance-system',
+            name: 'appearance-theme',
+            value: 'system',
+            label: system_text,
+            hint: system_hint_text,
+            checked: true
+          } only %}
+          {% include 'Dsfr/Component/Input/Radio/fr-radio.html.twig' with {
+            id: 'appearance-light',
+            name: 'appearance-theme',
+            value: 'light',
+            label: light_text
+          } only %}
+          {% include 'Dsfr/Component/Input/Radio/fr-radio.html.twig' with {
+            id: 'appearance-dark',
+            name: 'appearance-theme',
+            value: 'dark',
+            label: dark_text
+          } only %}
+        {% endblock %}
+      {% endembed %}
+    </div>
+  {% endblock %}
+{% endembed %}

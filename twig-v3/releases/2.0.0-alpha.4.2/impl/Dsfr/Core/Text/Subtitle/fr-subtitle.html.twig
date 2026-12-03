@@ -1,0 +1,59 @@
+{% set element = element|default(null) %}
+{% set level = level|default(null) %}
+{% set line_height = lineHeight|default(null) %}
+{% set font_weight = fontWeight|default(null) %}
+{% set margin = margin|default(null) %}
+{% set class_list = classList|default(null) %}
+
+{% set HEADING_TAG_NAMES = {
+  h2: 'h2',
+  h3: 'h3',
+  h4: 'h4',
+  h5: 'h5',
+  h6: 'h6',
+  p: 'p'
+} %}
+{% macro resolved_element_macro(element, level) %}
+  {% if element is not null %}
+    {{ element }}
+  {% else %}
+    {% if level is not null %}
+      {{ 'h' ~ (level + 1) }}
+    {% else %}
+      h2
+    {% endif %}
+  {% endif %}
+{% endmacro %}
+{% from 'Dsfr/Core/Text/Subtitle/fr-subtitle.html.twig' import
+  resolved_element_macro
+%}
+{% set macro_output = resolved_element_macro(element, level)|trim %}
+{% set resolved_element = (macro_output ~ '')|default(null) %}
+{% set heading_tag = HEADING_TAG_NAMES[resolved_element]|default('p') %}
+{% set heading_class =
+  ['fr-subtitle']|merge(class_list|default([]))|filter(c => c is not empty)
+%}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+{% set opening_heading_tag = '<' ~ heading_tag %}
+{% set ending_heading_tag = '</' ~ heading_tag ~ '>' %}
+{{ opening_heading_tag|raw }}
+{{ html_attr({ class: heading_class }) }}
+{% if level is not null %}
+  {{ html_attr({ 'data-fr-level': level }) }}
+{% endif %}
+{% if line_height is not null %}
+  {{ html_attr({ 'data-fr-line-height': line_height }) }}
+{% endif %}
+{% if font_weight is not null %}
+  {{ html_attr({ 'data-fr-font-weight': font_weight }) }}
+{% endif %}
+{% if margin is not null %}
+  {{ html_attr({ 'data-fr-margin': margin }) }}
+{% endif %}>
+{{ __dsfr_slot_content|raw }}
+{{ ending_heading_tag|raw }}

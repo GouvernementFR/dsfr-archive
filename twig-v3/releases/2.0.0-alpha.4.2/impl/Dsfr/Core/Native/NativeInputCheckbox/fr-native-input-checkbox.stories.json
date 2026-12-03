@@ -1,0 +1,136 @@
+{
+  "title": "core/native/native-input-checkbox",
+  "component": "FrNativeInputCheckbox",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-native-input-checkbox-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "indeterminate": {
+      "control": "boolean",
+      "description": "Ajoute l'état indéterminé sur l'input.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "invalid": {
+      "control": "boolean",
+      "description": "Ajoute aria-invalid=\"true\" sur l'input.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "disabled": {
+      "control": "boolean",
+      "description": "Ajoute disabled sur l'input.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    }
+  },
+  "args": {
+    "indeterminate": false,
+    "invalid": false,
+    "disabled": false
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "parameters": {
+        "dsfrRenderActions": [
+          {
+            "target": "input[type=\"checkbox\"]",
+            "kind": "set-property",
+            "control": "indeterminate",
+            "name": "indeterminate"
+          },
+          {
+            "target": "input[type=\"checkbox\"]",
+            "kind": "mutate",
+            "control": "indeterminate",
+            "name": "indeterminate"
+          }
+        ]
+      },
+      "args": {}
+    },
+    {
+      "name": "WithIndeterminate",
+      "parameters": {
+        "dsfrRenderActions": [
+          {
+            "target": "input[type=\"checkbox\"]",
+            "kind": "set-property",
+            "control": "indeterminate",
+            "name": "indeterminate"
+          },
+          {
+            "target": "input[type=\"checkbox\"]",
+            "kind": "mutate",
+            "control": "indeterminate",
+            "name": "indeterminate"
+          }
+        ]
+      },
+      "args": {
+        "indeterminate": true
+      }
+    },
+    {
+      "name": "WithInvalid",
+      "parameters": {
+        "dsfrRenderActions": [
+          {
+            "target": "input[type=\"checkbox\"]",
+            "kind": "set-property",
+            "control": "indeterminate",
+            "name": "indeterminate"
+          },
+          {
+            "target": "input[type=\"checkbox\"]",
+            "kind": "mutate",
+            "control": "indeterminate",
+            "name": "indeterminate"
+          }
+        ]
+      },
+      "args": {
+        "invalid": true
+      }
+    },
+    {
+      "name": "WithIndeterminateInvalid",
+      "parameters": {
+        "dsfrRenderActions": [
+          {
+            "target": "input[type=\"checkbox\"]",
+            "kind": "set-property",
+            "control": "indeterminate",
+            "name": "indeterminate"
+          },
+          {
+            "target": "input[type=\"checkbox\"]",
+            "kind": "mutate",
+            "control": "indeterminate",
+            "name": "indeterminate"
+          }
+        ]
+      },
+      "args": {
+        "indeterminate": true,
+        "invalid": true
+      }
+    }
+  ]
+}

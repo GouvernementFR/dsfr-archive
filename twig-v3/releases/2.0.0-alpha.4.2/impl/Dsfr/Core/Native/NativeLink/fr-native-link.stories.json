@@ -1,0 +1,69 @@
+{
+  "title": "core/native/native-link",
+  "component": "FrNativeLink",
+  "parameters": {
+    "layout": "fullscreen",
+    "server": {
+      "id": "fr-native-link-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "href": {
+      "control": "text",
+      "description": "URL du lien (uniquement pour le tag link).",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "rel": {
+      "control": "text",
+      "description": "Spécifie la relation entre le document courant et la ressource liée.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "target": {
+      "control": "text",
+      "description": "Comportement du lien.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "innerHtml": {
+      "control": "text",
+      "description": "Contenu html injecté dans le slot",
+      "table": {
+        "category": "content",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "href": "https://www.example.com",
+    "innerHtml": "Lorem ipsum dolor sit amet consectetur"
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    },
+    {
+      "name": "External",
+      "args": {
+        "rel": "external",
+        "href": "https://www.example.com"
+      }
+    }
+  ]
+}

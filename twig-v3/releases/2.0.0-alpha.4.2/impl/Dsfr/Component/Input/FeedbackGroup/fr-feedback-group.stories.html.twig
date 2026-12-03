@@ -1,0 +1,44 @@
+{% set margin = margin|default(null) %}
+{% set feedback_1_intent = feedback1Intent|default(null) %}
+{% set feedback_1_html = feedback1Html|default(null) %}
+{% set feedback_2_intent = feedback2Intent|default(null) %}
+{% set feedback_2_html = feedback2Html|default(null) %}
+{% set feedback_3_intent = feedback3Intent|default(null) %}
+{% set feedback_3_html = feedback3Html|default(null) %}
+
+{% embed 'Dsfr/Component/Input/FeedbackGroup/fr-feedback-group.html.twig'
+  with {
+    margin: margin,
+    attrs: { 'aria-live': 'polite' }|filter((value, name) => value is not null),
+    feedback_1_intent: feedback_1_intent,
+    feedback_1_html: feedback_1_html,
+    feedback_2_intent: feedback_2_intent,
+    feedback_2_html: feedback_2_html,
+    feedback_3_intent: feedback_3_intent,
+    feedback_3_html: feedback_3_html
+  } only
+%}
+  {% block content %}
+    {% embed 'Dsfr/Component/Input/Feedback/fr-feedback.html.twig'
+      with { intent: feedback_1_intent, feedback_1_html: feedback_1_html } only
+    %}
+      {% block content %}
+        {% if feedback_1_html %}{{ feedback_1_html|sanitize_html }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+    {% embed 'Dsfr/Component/Input/Feedback/fr-feedback.html.twig'
+      with { intent: feedback_2_intent, feedback_2_html: feedback_2_html } only
+    %}
+      {% block content %}
+        {% if feedback_2_html %}{{ feedback_2_html|sanitize_html }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+    {% embed 'Dsfr/Component/Input/Feedback/fr-feedback.html.twig'
+      with { intent: feedback_3_intent, feedback_3_html: feedback_3_html } only
+    %}
+      {% block content %}
+        {% if feedback_3_html %}{{ feedback_3_html|sanitize_html }}{% endif %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}

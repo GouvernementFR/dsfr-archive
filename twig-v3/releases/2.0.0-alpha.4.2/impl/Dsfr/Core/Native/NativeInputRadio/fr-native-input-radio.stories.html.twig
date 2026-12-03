@@ -1,0 +1,12 @@
+{% set invalid = invalid|default(null) %}
+{% set disabled = disabled|default(null) %}
+
+<input
+  {{
+  html_attr({
+    type: 'radio',
+    'aria-invalid': invalid ? 'true' : null,
+    disabled: disabled
+  })
+  }}
+/>

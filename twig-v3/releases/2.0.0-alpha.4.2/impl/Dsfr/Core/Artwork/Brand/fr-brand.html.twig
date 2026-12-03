@@ -1,0 +1,45 @@
+{% set issuer = issuer|default(null) %}
+{% set issuer_label = issuerLabel|default(null) %}
+{% set compact = compact|default(false) %}
+
+{% macro issuer_sanitized_macro(issuer) %}
+  {% if not issuer %}
+    default
+  {% else %}
+    {{ issuer }}
+  {% endif %}
+{% endmacro %}
+{% from 'Dsfr/Core/Artwork/Brand/fr-brand.html.twig' import
+  issuer_sanitized_macro
+%}
+{% set macro_output = issuer_sanitized_macro(issuer)|trim %}
+{% set issuer_sanitized = (macro_output ~ '')|default(null) %}
+{% set issuer_key = 'brand.text.' ~ issuer_sanitized %}
+{% set issuer_i18n = issuer_key|trans({}, 'dsfr') %}
+{% macro issuer_resolved_macro(issuer, issuer_i18n, issuer_label) %}
+  {% if
+    not issuer
+      or issuer == 'default'
+      or issuer == 'prime-minister'
+      or issuer == 'prime-minister-female'
+      or issuer == 'government' %}
+    {{ issuer_i18n }}
+  {% elseif issuer == 'custom' %}
+    {{ issuer_label }}
+  {% else %}
+    {{ issuer_i18n ~ '\n' ~ issuer_label }}
+  {% endif %}
+{% endmacro %}
+{% from 'Dsfr/Core/Artwork/Brand/fr-brand.html.twig' import
+  issuer_resolved_macro
+%}
+{% set macro_output =
+  issuer_resolved_macro(issuer, issuer_i18n, issuer_label)|trim
+%}
+{% set issuer_resolved = (macro_output ~ '')|default(null) %}
+
+<p
+  {{ html_attr({ class: 'fr-brand', 'data-fr-compact': compact ? '' : null }) }}
+>
+  <span {{ html_attr({ class: 'fr-brand-text' }) }}>{{ issuer_resolved }}</span>
+</p>

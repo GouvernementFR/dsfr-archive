@@ -1,0 +1,42 @@
+{% set id = id %}
+{% set title = title %}
+{% set open = open|default(false) %}
+{% set title_element = titleElement|default(null) %}
+
+{% set HEADING_TAG_NAMES = {
+  h2: 'h2',
+  h3: 'h3',
+  h4: 'h4',
+  h5: 'h5',
+  h6: 'h6'
+} %}
+{% set has_title = title_element is not null %}
+{% set heading_tag = HEADING_TAG_NAMES[title_element]|default('h3') %}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<details {{ html_attr({ class: 'fr-accordion-item', id: id, open: open }) }}>
+  {% if has_title %}
+    <summary {{ html_attr({ class: 'fr-accordion-summary' }) }}>
+      {% set opening_heading_tag = '<' ~ heading_tag %}
+      {% set ending_heading_tag = '</' ~ heading_tag ~ '>' %}
+      {{ opening_heading_tag|raw }}
+      {{ html_attr({ class: 'fr-accordion-title' }) }}
+      >
+      {{ title }}
+      {{ ending_heading_tag|raw }}
+    </summary>
+  {% else %}
+    <summary {{ html_attr({ class: 'fr-accordion-summary' }) }}>
+      {{ title }}
+    </summary>
+  {% endif %}
+  <div {{ html_attr({ class: 'fr-accordion-body' }) }}>
+    <div {{ html_attr({ class: 'fr-accordion-content' }) }}>
+      {{ __dsfr_slot_content|raw }}
+    </div>
+  </div>
+</details>

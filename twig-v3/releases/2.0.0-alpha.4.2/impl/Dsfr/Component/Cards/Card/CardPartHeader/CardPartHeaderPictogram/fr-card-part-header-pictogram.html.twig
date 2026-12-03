@@ -1,0 +1,7 @@
+{% set pictogram = pictogram %}
+
+<div {{ html_attr({ class: 'fr-card-part-header' }) }}>
+  {% include 'Dsfr/Core/Artwork/Pictogram/fr-pictogram.html.twig' with {
+    pictogram: pictogram
+  } only %}
+</div>

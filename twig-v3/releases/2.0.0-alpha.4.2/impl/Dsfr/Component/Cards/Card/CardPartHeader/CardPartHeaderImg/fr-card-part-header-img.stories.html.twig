@@ -1,0 +1,6 @@
+{% set src = src %}
+{% set img_src = imgSrc|default(null) %}
+
+{% include 'Dsfr/Component/Cards/Card/CardPartHeader/CardPartHeaderImg/fr-card-part-header-img.html.twig' with {
+  src: img_src
+} only %}

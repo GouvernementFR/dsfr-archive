@@ -1,0 +1,68 @@
+{
+  "title": "component/navigation/skip-link",
+  "component": "FrSkipLink",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-skip-link-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "links": {
+      "control": "object",
+      "description": "Liste des liens d'évitement.",
+      "table": {
+        "type": {
+          "summary": "Array<{ href: string; text: string }>"
+        }
+      }
+    },
+    "links$2ehref": {
+      "name": "href",
+      "control": false,
+      "description": "URL du lien.",
+      "table": {
+        "category": "links",
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "links$2etext": {
+      "name": "text",
+      "control": false,
+      "description": "Texte du lien.",
+      "table": {
+        "category": "links",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "links": [
+      {
+        "href": "#content",
+        "text": "Aller au contenu"
+      },
+      {
+        "href": "#navigation",
+        "text": "Aller au menu"
+      },
+      {
+        "href": "#search",
+        "text": "Aller à la recherche"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

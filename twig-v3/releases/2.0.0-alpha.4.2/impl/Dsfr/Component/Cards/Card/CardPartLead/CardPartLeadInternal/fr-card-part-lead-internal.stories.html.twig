@@ -1,0 +1,20 @@
+{% set is_current = isCurrent|default(false) %}
+{% set title = title %}
+{% set title_element = titleElement|default(null) %}
+{% set href = href|default(null) %}
+{% set disabled = disabled|default(false) %}
+{% set inner_description = innerDescription|default(null) %}
+
+{% embed 'Dsfr/Component/Cards/Card/CardPartLead/CardPartLeadInternal/fr-card-part-lead-internal.html.twig'
+  with {
+    href: href,
+    disabled: disabled,
+    title: title,
+    titleElement: title_element,
+    inner_description: inner_description
+  } only
+%}
+  {% block content %}
+    {% if inner_description %}{{ inner_description|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

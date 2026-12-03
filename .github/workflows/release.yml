@@ -167,26 +167,7 @@ jobs:
           DSFR_ACCEPT_LICENSE=1 yarn dsfr configure
           DSFR_ACCEPT_LICENSE=1 yarn dsfr interpret
           DSFR_ACCEPT_LICENSE=1 yarn dsfr publish
-
-      # Release server for major versions >= 2
-      - name: Release server
-        if: env.RELEASING == 'true'
-        env:
-          NEXUS_VERSION: ${{ env.NEXUS_VERSION }}
-        run: |
-          MAJOR="${TAG#v}"
-          MAJOR="${MAJOR%%.*}"
-          if [ "$MAJOR" -ge 2 ]; then
-            echo "Releasing server"
-            if [ -n "$NEXUS_VERSION" ]; then
-              echo "Using specified Nexus version: $NEXUS_VERSION"
-              yarn add "@gouvfr/dsfr-nexus@$NEXUS_VERSION"
-            else
-              echo "No specific Nexus version provided, using the latest version."
-            fi
-            yarn info @gouvfr/dsfr-nexus version
-            DSFR_ACCEPT_LICENSE=1 yarn dsfr aggregate
-          fi
+          DSFR_ACCEPT_LICENSE=1 yarn dsfr aggregate
 
       # Perform the release using the current version
       - name: Create GitHub release

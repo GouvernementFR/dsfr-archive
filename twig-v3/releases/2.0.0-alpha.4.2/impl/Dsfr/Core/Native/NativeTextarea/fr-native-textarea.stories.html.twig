@@ -1,0 +1,15 @@
+{% set resize = resize|default(null) %}
+{% set invalid = invalid|default(null) %}
+{% set disabled = disabled|default(null) %}
+{% set readonly = readonly|default(null) %}
+
+<textarea
+  {{
+  html_attr({
+    'data-fr-resize': resize,
+    disabled: disabled,
+    readonly: readonly,
+    'aria-invalid': invalid ? 'true' : null
+  })
+  }}
+></textarea>

@@ -1,0 +1,15 @@
+{% set type = type|default(null) %}
+{% set invalid = invalid|default(null) %}
+{% set disabled = disabled|default(null) %}
+{% set readonly = readonly|default(null) %}
+
+<input
+  {{
+  html_attr({
+    type: type,
+    disabled: disabled,
+    readonly: readonly,
+    'aria-invalid': invalid ? 'true' : null
+  })
+  }}
+/>

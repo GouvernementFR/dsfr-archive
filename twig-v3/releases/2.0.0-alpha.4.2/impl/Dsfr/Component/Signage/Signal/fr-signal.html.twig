@@ -1,0 +1,59 @@
+{% set intent = intent|default('info') %}
+{% set title = title|default(null) %}
+{% set title_element = titleElement|default('p') %}
+{% set toast = toast|default(false) %}
+{% set margin = margin|default(null) %}
+
+{% set HEADING_TAG_NAMES = {
+  h2: 'h2',
+  h3: 'h3',
+  h4: 'h4',
+  h5: 'h5',
+  h6: 'h6',
+  p: 'p'
+} %}
+{% set has_title = title %}
+{% set is_toast = toast %}
+{% set heading_tag = HEADING_TAG_NAMES[title_element]|default('p') %}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<div
+  {{
+  html_attr({
+    class: 'fr-signal',
+    'data-fr-intent': intent,
+    'data-fr-toast': toast ? '' : null,
+    'data-fr-margin': margin,
+    'data-fr-emphasis': 'none'
+  })
+  }}
+>
+  <div {{ html_attr({ class: 'fr-signal-body' }) }}>
+    {% if has_title %}
+      {% set opening_heading_tag = '<' ~ heading_tag %}
+      {% set ending_heading_tag = '</' ~ heading_tag ~ '>' %}
+      {{ opening_heading_tag|raw }}
+      {{ html_attr({ class: 'fr-signal-title' }) }}
+      >
+      {{ title }}
+      {{ ending_heading_tag|raw }}
+    {% endif %}
+    <p {{ html_attr({ class: 'fr-signal-content' }) }}>
+      {{ __dsfr_slot_content|raw }}
+    </p>
+  </div>
+
+  {% if is_toast %}
+    {% include 'Dsfr/Component/Action/Button/ButtonClose/fr-button-close.html.twig' with {
+      textKey: 'button',
+      iconPlace: 'only',
+      attrs: { 'data-fr-size': 'small' }|filter(
+        (value, name) => value is not null
+      )
+    } only %}
+  {% endif %}
+</div>

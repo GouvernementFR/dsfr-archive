@@ -1,0 +1,12 @@
+{% set id = id|default(null) %}
+{% set href = href|default(null) %}
+
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<li>
+  <a {{ html_attr({ id: id, href: href }) }}>{{ __dsfr_slot_content|raw }}</a>
+</li>

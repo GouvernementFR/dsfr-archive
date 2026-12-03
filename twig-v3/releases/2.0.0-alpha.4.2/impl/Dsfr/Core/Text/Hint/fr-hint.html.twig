@@ -1,0 +1,7 @@
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<span {{ html_attr({ class: 'fr-hint' }) }}>{{ __dsfr_slot_content|raw }}</span>

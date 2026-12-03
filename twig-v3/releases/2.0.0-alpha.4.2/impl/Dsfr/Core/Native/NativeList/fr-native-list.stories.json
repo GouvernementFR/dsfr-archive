@@ -1,0 +1,48 @@
+{
+  "title": "core/native/native-list",
+  "component": "FrNativeList",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-native-list-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "element": {
+      "control": "select",
+      "options": [
+        "ol",
+        "ul",
+        "dl"
+      ],
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "stories": [
+    {
+      "name": "Ol",
+      "args": {
+        "element": "ol"
+      }
+    },
+    {
+      "name": "Ul",
+      "args": {
+        "element": "ul"
+      }
+    },
+    {
+      "name": "Dl",
+      "args": {
+        "element": "dl"
+      }
+    }
+  ]
+}

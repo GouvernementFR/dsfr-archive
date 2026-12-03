@@ -1,0 +1,21 @@
+{% set level = level|default(null) %}
+{% set lead = lead|default(false) %}
+{% set line_height = lineHeight|default(null) %}
+{% set font_weight = fontWeight|default(null) %}
+{% set margin = margin|default(null) %}
+{% set inner_html = innerHtml|default(null) %}
+
+{% embed 'Dsfr/Core/Text/Paragraph/fr-paragraph.html.twig'
+  with {
+    level: level,
+    lead: lead,
+    lineHeight: line_height,
+    fontWeight: font_weight,
+    margin: margin,
+    inner_html: inner_html
+  } only
+%}
+  {% block content %}
+    {% if inner_html %}{{ inner_html|sanitize_html }}{% endif %}
+  {% endblock %}
+{% endembed %}

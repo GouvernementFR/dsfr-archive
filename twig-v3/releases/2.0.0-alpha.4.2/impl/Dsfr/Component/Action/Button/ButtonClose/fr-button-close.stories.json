@@ -1,0 +1,73 @@
+{
+  "title": "component/action/button/button-close",
+  "component": "FrButtonClose",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-button-close-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "disabled": {
+      "control": "boolean",
+      "description": "Indique si le bouton est désactivé.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "iconPlace": {
+      "control": "select",
+      "options": [
+        "none",
+        "start",
+        "end",
+        "only"
+      ],
+      "description": "Position de l'icône appliquée au bouton.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "textKey": {
+      "control": "select",
+      "options": [
+        "global",
+        "modal"
+      ],
+      "description": "Clé de traduction pour le texte du bouton.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "margin": {
+      "control": "text",
+      "description": "Marge appliquée au bouton.",
+      "table": {
+        "category": "space",
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "disabled": false,
+    "iconPlace": "start",
+    "textKey": "global"
+  },
+  "stories": [
+    {
+      "name": "Basic",
+      "args": {}
+    }
+  ]
+}

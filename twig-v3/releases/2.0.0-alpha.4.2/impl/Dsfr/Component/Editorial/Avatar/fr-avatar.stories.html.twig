@@ -1,0 +1,9 @@
+{% set src = src %}
+{% set title = title %}
+{% set description = description|default(null) %}
+
+{% include 'Dsfr/Component/Editorial/Avatar/fr-avatar.html.twig' with {
+  src: src,
+  title: title,
+  description: description
+} only %}

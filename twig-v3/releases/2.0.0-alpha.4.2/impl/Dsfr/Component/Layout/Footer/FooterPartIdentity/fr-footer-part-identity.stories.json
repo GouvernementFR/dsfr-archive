@@ -1,0 +1,112 @@
+{
+  "title": "component/layout/footer/footer-part-identity",
+  "component": "FrFooterPartIdentity",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-footer-part-identity-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "href": {
+      "control": "text",
+      "description": "Définit l'URL du lien de l'identité",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "operatorSrc": {
+      "control": "text",
+      "description": "Définit l'URL de l'image de l'opérateur",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "operatorName": {
+      "control": "text",
+      "description": "Définit le nom de l'opérateur",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "operatorRatio": {
+      "control": "select",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "description": "Ratio de l’image de l'opérateur.",
+      "table": {
+        "type": {
+          "summary": "integer"
+        }
+      }
+    },
+    "desc": {
+      "control": "text",
+      "description": "Texte de description de l'identité.",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "issuer": {
+      "control": "select",
+      "options": [
+        "default",
+        "prime-minister",
+        "prime-minister-female",
+        "government",
+        "ministry",
+        "secretariat",
+        "prefect",
+        "prefect-female",
+        "embassy",
+        "consulate",
+        "academy",
+        "custom"
+      ],
+      "description": "Définit le type d'émetteur. Les valeurs possibles sont 'default', 'prime-minister', 'prime-minister-female', 'government', 'ministry', 'secretariat', 'prefect', 'prefect-female', 'embassy', 'consulate', 'custom'",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "issuerLabel": {
+      "control": "text",
+      "description": "Texte venant à la suite de l'émetteur. Par exemple, 'de l'éducation' ou 'des affaires étrangères'. Texte libre si l'émetteur est de type 'custom'",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    }
+  },
+  "args": {
+    "href": "/",
+    "operatorSrc": "https://placehold.co/200x200",
+    "operatorRatio": 2,
+    "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam non interdum mi. Nullam dignissim ante tempor urna volutpat, sit amet gravida mauris convallis."
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

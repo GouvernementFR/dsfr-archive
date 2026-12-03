@@ -1,0 +1,37 @@
+{% set icon_place = iconPlace|default(null) %}
+
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+{% set slots_category = dsfr_slot_list(__dsfr_slot_content) %}
+
+{% if (slots_category|length) > 2 %}
+  <ul
+    {{
+    html_attr({
+      class: 'fr-category-group',
+      role: 'list',
+      'data-fr-icon-place': icon_place != 'none' ? icon_place : null
+    })
+    }}
+  >
+    {% for slot_category in slots_category %}
+      <li>{{ slot_category|raw }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div
+    {{
+    html_attr({
+      class: 'fr-category-group',
+      'data-fr-icon-place': icon_place != 'none' ? icon_place : null
+    })
+    }}
+  >
+    {% for slot_category in slots_category %}
+      {{ slot_category|raw }}
+    {% endfor %}
+  </div>
+{% endif %}

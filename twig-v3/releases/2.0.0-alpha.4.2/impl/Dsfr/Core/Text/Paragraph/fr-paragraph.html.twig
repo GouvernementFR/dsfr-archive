@@ -1,0 +1,27 @@
+{% set level = level|default(null) %}
+{% set lead = lead|default(false) %}
+{% set line_height = lineHeight|default(null) %}
+{% set font_weight = fontWeight|default(null) %}
+{% set margin = margin|default(null) %}
+
+{% set has_level = not lead and level %}
+{% set __dsfr_slot_content %}
+  {% block content %}
+
+  {% endblock %}
+{% endset %}
+
+<p
+  {{
+  html_attr({
+    class: 'fr-paragraph',
+    'data-fr-lead': lead ? '' : null,
+    'data-fr-level': has_level ? level : null,
+    'data-fr-line-height': line_height,
+    'data-fr-font-weight': font_weight,
+    'data-fr-margin': margin
+  })
+  }}
+>
+  {{ __dsfr_slot_content|raw }}
+</p>

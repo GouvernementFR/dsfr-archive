@@ -1,0 +1,110 @@
+{
+  "global": {
+    "action": {
+      "close": "Cerrar"
+    },
+    "text": {
+      "ia": "Medios generados por IA y verificados por un agente"
+    }
+  },
+  "modal": {
+    "action": {
+      "close": "Cerrar ventana modal"
+    }
+  },
+  "transcription": {
+    "action": {
+      "show": "Mostrar transcripción"
+    }
+  },
+  "menu": {
+    "action": {
+      "open": "Menú"
+    },
+    "aria": {
+      "dialog": "Menú",
+      "nav": "Menú principal"
+    }
+  },
+  "skip-link": {
+    "aria": {
+      "access": "Saltar al contenido"
+    }
+  },
+  "pagination": {
+    "aria": {
+      "navigation": "Paginación",
+      "previous": "Página anterior",
+      "next": "Página siguiente"
+    }
+  },
+  "link-external": {
+    "text": {
+      "new-window": " - Nueva ventana"
+    }
+  },
+  "download": {
+    "text": {
+      "extension": "Formato :",
+      "size": "Tamaño :",
+      "lang": "Idioma :"
+    }
+  },
+  "breadcrumb": {
+    "aria": {
+      "nav": "Usted está aquí:"
+    },
+    "text": {
+      "home": "Inicio"
+    }
+  },
+  "brand": {
+    "text": {
+      "default": "République\nFrançaise",
+      "prime-minister": "Premier\nMinistre",
+      "prime-minister-female": "Première\nMinistre",
+      "government": "Gouvernement",
+      "ministry": "Ministère",
+      "secretariat": "Secrétariat d'État",
+      "prefect": "Préfet",
+      "prefect-female": "Préfète",
+      "embassy": "Ambassade",
+      "consulate": "Consulat",
+      "academy": "Académie"
+    }
+  },
+  "identity": {
+    "aria": {
+      "link": "Inicio"
+    }
+  },
+  "page": {
+    "aria": {
+      "menu": "Menú"
+    }
+  },
+  "appearance": {
+    "action": {
+      "settings": "Ajustes de visualización"
+    },
+    "title": "Ajustes de visualización",
+    "description": "Elija entre estos ajustes para personalizar la apariencia del sitio.",
+    "theme": "Tema",
+    "system": "Sistema",
+    "system-hint": "Utiliza los ajustes del sistema",
+    "light": "Tema claro",
+    "dark": "Tema oscuro"
+  },
+  "footer": {
+    "partners": {
+      "title": "Nuestros socios"
+    },
+    "bottom": {
+      "license-start": "Salvo mención explícita de propiedad intelectual de terceros, los contenidos de este sitio se ofrecen bajo la ",
+      "license-end": ".",
+      "license-label": "licencia etalab-2.0",
+      "cookies": "Gestión de cookies",
+      "display": "Ajustes de visualización"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "title": "component/layout/identity",
+  "component": "FrIdentity",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-identity-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "axis": {
+      "control": "select",
+      "options": [
+        "inline",
+        "block"
+      ],
+      "description": "Définit l'axe de l'identité. Les valeurs possibles sont 'inline', 'block'",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "href": {
+      "control": "text",
+      "description": "Définit l'URL du lien de l'identité",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "issuer": {
+      "control": "select",
+      "options": [
+        "default",
+        "prime-minister",
+        "prime-minister-female",
+        "government",
+        "ministry",
+        "secretariat",
+        "prefect",
+        "prefect-female",
+        "embassy",
+        "consulate",
+        "academy",
+        "custom"
+      ],
+      "description": "Définit le type d'institution. Les valeurs possibles sont 'default', 'prime-minister', 'prime-minister-female', 'government', 'ministry', 'secretariat', 'prefect', 'prefect-female', 'embassy', 'consulate', 'custom'",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "issuerLabel": {
+      "control": "text",
+      "description": "Texte venant à la suite de l'entité. Par exemple, 'de l'éducation' ou 'des affaires étrangères'. Texte libre si l'entité est de type 'custom'",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "operatorSrc": {
+      "control": "text",
+      "description": "Définit l'URL de l'image de l'opérateur",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "operatorName": {
+      "control": "text",
+      "description": "Définit le nom de l'opérateur",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "operatorRatio": {
+      "control": "select",
+      "options": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "description": "Ratio de l’image de l'opérateur.",
+      "table": {
+        "type": {
+          "summary": "integer"
+        }
+      }
+    },
+    "serviceTitle": {
+      "control": "text",
+      "description": "Définit le titre du service",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "serviceDescription": {
+      "control": "text",
+      "description": "Définit la description du service",
+      "table": {
+        "type": {
+          "summary": "string"
+        }
+      }
+    },
+    "isFooter": {
+      "control": "boolean",
+      "description": "Indique si le composant est utilisé dans le footer",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    }
+  },
+  "args": {
+    "axis": "inline",
+    "href": "/",
+    "issuer": "default",
+    "operatorSrc": "https://placehold.co/200x200",
+    "operatorName": "Nom de l'opérateur",
+    "operatorRatio": 2,
+    "serviceTitle": "Titre du service",
+    "serviceDescription": "Description du service",
+    "isFooter": false
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    }
+  ]
+}

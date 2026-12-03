@@ -1,0 +1,49 @@
+{
+  "title": "core/native/native-input-radio",
+  "component": "FrNativeInputRadio",
+  "parameters": {
+    "layout": "padded",
+    "server": {
+      "id": "fr-native-input-radio-story"
+    }
+  },
+  "tags": [
+    "autodocs"
+  ],
+  "argTypes": {
+    "invalid": {
+      "control": "boolean",
+      "description": "Ajoute aria-invalid=\"true\" sur l'input.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    },
+    "disabled": {
+      "control": "boolean",
+      "description": "Désactive l'input.",
+      "table": {
+        "type": {
+          "summary": "boolean"
+        }
+      }
+    }
+  },
+  "args": {
+    "invalid": false,
+    "disabled": false
+  },
+  "stories": [
+    {
+      "name": "Base",
+      "args": {}
+    },
+    {
+      "name": "WithInvalid",
+      "args": {
+        "invalid": true
+      }
+    }
+  ]
+}

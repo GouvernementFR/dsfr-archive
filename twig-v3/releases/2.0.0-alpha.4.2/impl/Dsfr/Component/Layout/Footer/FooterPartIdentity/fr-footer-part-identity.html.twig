@@ -1,0 +1,64 @@
+{% set href = href|default('/') %}
+{% set operator_name = operatorName|default(null) %}
+{% set operator_src = operatorSrc|default(null) %}
+{% set operator_ratio = operatorRatio|default(2) %}
+{% set desc = desc|default(null) %}
+{% set issuer = issuer|default(null) %}
+{% set issuer_label = issuerLabel|default(null) %}
+
+<div {{ html_attr({ class: 'fr-footer-part-identity' }) }}>
+  {% include 'Dsfr/Component/Layout/Identity/fr-identity.html.twig' with {
+    isFooter: true,
+    href: href,
+    operatorSrc: operator_src,
+    operatorName: operator_name,
+    operatorRatio: operator_ratio,
+    issuer: issuer,
+    issuerLabel: issuer_label
+  } only %}
+  <div {{ html_attr({ class: 'fr-footer-part-identity-end' }) }}>
+    {% if desc %}
+      <p {{ html_attr({ class: 'fr-footer-part-identity-end-desc' }) }}>
+        {{ desc }}
+      </p>
+    {% endif %}
+    <ul {{ html_attr({ class: 'fr-footer-part-identity-links' }) }}>
+      <li>
+        {% embed 'Dsfr/Component/Navigation/Link/LinkExternal/fr-link-external.html.twig'
+          with { href: 'https://www.info.gouv.fr' } only
+        %}
+          {% block content %}
+            info.gouv.fr
+          {% endblock %}
+        {% endembed %}
+      </li>
+      <li>
+        {% embed 'Dsfr/Component/Navigation/Link/LinkExternal/fr-link-external.html.twig'
+          with { href: 'https://www.service-public.gouv.fr' } only
+        %}
+          {% block content %}
+            service-public.gouv.fr
+          {% endblock %}
+        {% endembed %}
+      </li>
+      <li>
+        {% embed 'Dsfr/Component/Navigation/Link/LinkExternal/fr-link-external.html.twig'
+          with { href: 'https://www.legifrance.gouv.fr' } only
+        %}
+          {% block content %}
+            legifrance.gouv.fr
+          {% endblock %}
+        {% endembed %}
+      </li>
+      <li>
+        {% embed 'Dsfr/Component/Navigation/Link/LinkExternal/fr-link-external.html.twig'
+          with { href: 'https://www.data.gouv.fr' } only
+        %}
+          {% block content %}
+            data.gouv.fr
+          {% endblock %}
+        {% endembed %}
+      </li>
+    </ul>
+  </div>
+</div>
